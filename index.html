@@ -129,7 +129,20 @@
     .schritt code, .beintrag code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--bg3); color: var(--ink); white-space: nowrap; }
     .schritt a { color: var(--akzent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     /* Reiter: Funktionen / Befehle */
-    .mod-reiter { display: inline-flex; gap: 6px; padding: 5px; margin: 34px 0 14px; border-radius: var(--r-knopf); background: var(--bg2); border: 1px solid var(--line); }
+    .texturkarte { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px 40px; margin-top: 34px; padding: 32px; border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); }
+    .texturkarte h3 { margin: 6px 0 8px; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; letter-spacing: var(--titel-abstand); font-weight: 700; }
+    .texturkarte p { margin: 0 0 20px; color: var(--mute); max-width: 42ch; }
+    .texturkarte .mod-meta { color: var(--mute); opacity: 1; }
+    .texturkarte .mod-meta code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
+    .tk-kopf { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+    .tk-liste .beintrag:last-child { border-bottom: 0; }
+    @media (max-width: 860px) { .texturkarte { grid-template-columns: 1fr; padding: 24px; } }
+    @media (max-width: 600px) { .tk-liste .beintrag { grid-template-columns: 150px 1fr; } }
+    .mod-auf { margin-top: 22px; }
+    .mod-auf svg { transition: transform .3s var(--ease); }
+    .mod-auf[aria-expanded="true"] svg { transform: rotate(180deg); }
+    #mod-mehr:not([hidden]) { animation: einfahren .45s var(--ease) both; }
+    .mod-reiter { display: inline-flex; gap: 6px; padding: 5px; margin: 22px 0 14px; border-radius: var(--r-knopf); background: var(--bg2); border: 1px solid var(--line); }
     .mod-reiter button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--r-knopf); font-weight: 600; font-size: .95rem; color: var(--mute); transition: background-color .2s, color .2s; }
     .mod-reiter button:hover { color: var(--ink); }
     .mod-reiter button span { font-size: .75rem; padding: 2px 8px; border-radius: var(--r-knopf); background: var(--bg3); color: var(--mute); }
@@ -275,7 +288,7 @@
       <nav class="menue" aria-label="Hauptmenü">
         <a href="#angebote">Angebote</a>
         <a href="#kurs">Kurs &amp; Ablauf</a>
-        <a href="#mod">Mod</a>
+        <a href="#mod">Downloads</a>
         <a href="#mitmachen-bereich">Mitmachen</a>
       </nav>
       <div class="nav-rechts">
@@ -356,9 +369,9 @@
       </div>
     </section>
 
-    <section class="abschnitt" id="mod" aria-label="ChatTools Mod">
+    <section class="abschnitt" id="mod" aria-label="Downloads: ChatTools und Texturen">
       <div class="huelle">
-        <div class="kopfzeile-a auf"><div><span class="klein">Minecraft-Mod</span><h2>ChatTools</h2></div><p>Unsere kostenlose Mod für Fabric und LabyMod: Lager, Farm-Rechner, Gruppenchat, Wegpunkte und 30 Befehle in einem Menü.</p></div>
+        <div class="kopfzeile-a auf"><div><span class="klein">Downloads</span><h2>ChatTools &amp; Texturen</h2></div><p>Unsere kostenlose Mod für Fabric und LabyMod, dazu ein Texturenpaket mit echten Baustellen-Werkzeugen.</p></div>
         <div class="zwei-spalten">
           <div class="kurskarte modkarte auf">
             <span class="klein">Kostenlos · Version 1.0.0</span>
@@ -376,7 +389,9 @@
           </div>
         </div>
 
-        <div class="mod-reiter auf" role="tablist" aria-label="Was die Mod kann">
+        <button type="button" class="knopf zweit mod-auf" id="mod-auf" aria-expanded="false" aria-controls="mod-mehr"><span>Alle Funktionen &amp; Befehle ansehen</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="mod-mehr" hidden>
+        <div class="mod-reiter" role="tablist" aria-label="Was die Mod kann">
           <button type="button" role="tab" id="reiter-funktionen" aria-controls="tafel-funktionen" aria-selected="true">Funktionen <span>18</span></button>
           <button type="button" role="tab" id="reiter-befehle" aria-controls="tafel-befehle" aria-selected="false" tabindex="-1">Befehle <span>30</span></button>
         </div>
@@ -454,6 +469,28 @@
             <div class="beintrag"><code>/timer</code><span>Erinnerung, z. B. /timer 5m Ofen fertig</span></div>
             <div class="beintrag"><code>/stopwatch</code><span>Stoppuhr: start, stop, reset</span></div>
             <div class="beintrag"><code>/session</code><span>Wie lange du schon spielst</span></div>
+          </div>
+        </div>
+        </div>
+
+        <div class="texturkarte auf" id="texturen">
+          <div>
+            <span class="klein">Texturenpaket · Kostenlos</span>
+            <h3>Baustellen-Werkzeuge</h3>
+            <p>Benenn ein Werkzeug im Amboss um, und es wird zum echten Baustellen-Werkzeug. In der Hand sogar in 3D. Für Minecraft ab 1.21.4.</p>
+            <a class="knopf" href="texturen/baustellen-werkzeuge.zip" download>Texturenpaket herunterladen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
+            <span class="mod-meta">.zip · 1,1 MB · in den Ordner <code>resourcepacks</code> legen</span>
+          </div>
+          <div class="tk-liste">
+            <div class="tk-kopf"><span class="klein">Name im Amboss</span><span class="klein">Item</span></div>
+            <div class="beintrag"><code>Bohrhammer</code><span>Spitzhacke</span></div>
+            <div class="beintrag"><code>Flex</code><span>Spitzhacke</span></div>
+            <div class="beintrag"><code>Kernbohrer</code><span>Spitzhacke</span></div>
+            <div class="beintrag"><code>Presslufthammer</code><span>Spitzhacke</span></div>
+            <div class="beintrag"><code>Kettensäge</code><span>Axt</span></div>
+            <div class="beintrag"><code>Cuttermesser</code><span>Schwert</span></div>
+            <div class="beintrag"><code>Seitenschneider</code><span>Schere</span></div>
+            <div class="beintrag"><code>Werkzeugkasten</code><span>Shulkerkiste</span></div>
           </div>
         </div>
       </div>
@@ -1227,6 +1264,16 @@
     })();
   </script>
   <script>
+    // Mod-Abschnitt: Funktionen & Befehle erst auf Knopfdruck zeigen
+    (function () {
+      var knopf = document.getElementById('mod-auf'), mehr = document.getElementById('mod-mehr');
+      knopf.addEventListener('click', function () {
+        var auf = mehr.hidden;
+        mehr.hidden = !auf;
+        knopf.setAttribute('aria-expanded', auf);
+        knopf.querySelector('span').textContent = auf ? 'Funktionen & Befehle ausblenden' : 'Alle Funktionen & Befehle ansehen';
+      });
+    })();
     // Mod-Abschnitt: Reiter "Funktionen" / "Befehle" (auch mit Pfeiltasten)
     (function () {
       var reiter = Array.prototype.slice.call(document.querySelectorAll('.mod-reiter [role="tab"]'));
