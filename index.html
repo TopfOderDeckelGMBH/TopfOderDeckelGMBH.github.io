@@ -129,19 +129,12 @@
     .schritt code, .beintrag code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--bg3); color: var(--ink); white-space: nowrap; }
     .schritt a { color: var(--akzent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     /* Reiter: Funktionen / Befehle */
-    .texturkarte { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px 40px; margin-top: 34px; padding: 32px; border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); }
-    .texturkarte h3 { margin: 6px 0 8px; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; letter-spacing: var(--titel-abstand); font-weight: 700; }
-    .texturkarte p { margin: 0 0 20px; color: var(--mute); max-width: 42ch; }
-    .texturkarte .mod-meta { color: var(--mute); opacity: 1; }
-    .texturkarte .mod-meta code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
-    .tk-kopf { display: grid; grid-template-columns: 150px 1fr; gap: 14px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
-    .tk-liste .beintrag:last-child { border-bottom: 0; }
-    @media (max-width: 860px) { .texturkarte { grid-template-columns: 1fr; padding: 24px; } }
-    @media (max-width: 600px) { .tk-liste .beintrag { grid-template-columns: 150px 1fr; } }
+    .tex-block { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
+    .modkarte .mod-meta code, .feintrag code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
     .mod-auf { margin-top: 22px; }
     .mod-auf svg { transition: transform .3s var(--ease); }
     .mod-auf[aria-expanded="true"] svg { transform: rotate(180deg); }
-    #mod-mehr:not([hidden]) { animation: einfahren .45s var(--ease) both; }
+    #mod-mehr:not([hidden]), #tex-mehr:not([hidden]) { animation: einfahren .45s var(--ease) both; }
     .mod-reiter { display: inline-flex; gap: 6px; padding: 5px; margin: 22px 0 14px; border-radius: var(--r-knopf); background: var(--bg2); border: 1px solid var(--line); }
     .mod-reiter button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--r-knopf); font-weight: 600; font-size: .95rem; color: var(--mute); transition: background-color .2s, color .2s; }
     .mod-reiter button:hover { color: var(--ink); }
@@ -473,25 +466,62 @@
         </div>
         </div>
 
-        <div class="texturkarte auf" id="texturen">
-          <div>
-            <span class="klein">Texturenpaket · Kostenlos</span>
-            <h3>Baustellen-Werkzeuge</h3>
-            <p>Benenn ein Werkzeug im Amboss um, und es wird zum echten Baustellen-Werkzeug. In der Hand sogar in 3D. Für Minecraft ab 1.21.4.</p>
-            <a class="knopf" href="texturen/baustellen-werkzeuge.zip" download>Texturenpaket herunterladen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
-            <span class="mod-meta">.zip · 1,1 MB · in den Ordner <code>resourcepacks</code> legen</span>
+        <div class="tex-block" id="texturen">
+        <div class="zwei-spalten">
+          <div class="kurskarte modkarte auf">
+            <span class="klein">Kostenlos · Texturenpaket</span>
+            <div>
+              <h3>Baustellen-Werkzeuge</h3>
+              <p>Für Minecraft ab 1.21.4. Werkzeug im Amboss umbenennen, fertig.</p>
+              <a class="knopf" href="texturen/baustellen-werkzeuge.zip" download>Texturenpaket herunterladen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
+              <span class="mod-meta">.zip · 1,1 MB · für den Ordner <code>resourcepacks</code></span>
+            </div>
           </div>
-          <div class="tk-liste">
-            <div class="tk-kopf"><span class="klein">Name im Amboss</span><span class="klein">Item</span></div>
-            <div class="beintrag"><code>Bohrhammer</code><span>Spitzhacke</span></div>
-            <div class="beintrag"><code>Flex</code><span>Spitzhacke</span></div>
-            <div class="beintrag"><code>Kernbohrer</code><span>Spitzhacke</span></div>
-            <div class="beintrag"><code>Presslufthammer</code><span>Spitzhacke</span></div>
-            <div class="beintrag"><code>Kettensäge</code><span>Axt</span></div>
-            <div class="beintrag"><code>Cuttermesser</code><span>Schwert</span></div>
-            <div class="beintrag"><code>Seitenschneider</code><span>Schere</span></div>
-            <div class="beintrag"><code>Werkzeugkasten</code><span>Shulkerkiste</span></div>
+          <div class="schritte auf">
+            <div class="schritt"><span class="nr">1</span><div><h3>In den resourcepacks-Ordner</h3><p>Leg <code>baustellen-werkzeuge.zip</code> in deinen <code>resourcepacks</code>-Ordner. Nicht entpacken.</p></div></div>
+            <div class="schritt"><span class="nr">2</span><div><h3>Aktivieren</h3><p>Im Spiel unter Optionen ➜ Ressourcenpakete das Paket nach rechts schieben.</p></div></div>
+            <div class="schritt"><span class="nr">3</span><div><h3>Im Amboss umbenennen</h3><p>Zum Beispiel eine Spitzhacke in <code>Bohrhammer</code>. Schon hast du das echte Werkzeug.</p></div></div>
           </div>
+        </div>
+
+        <button type="button" class="knopf zweit mod-auf" id="tex-auf" aria-expanded="false" aria-controls="tex-mehr" data-zu="Alle Werkzeuge &amp; Funktionen ansehen" data-auf="Werkzeuge &amp; Funktionen ausblenden"><span>Alle Werkzeuge &amp; Funktionen ansehen</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div id="tex-mehr" class="mehr-bereich" hidden>
+        <div class="mod-reiter" role="tablist" aria-label="Was das Texturenpaket kann">
+          <button type="button" role="tab" id="reiter-werkzeuge" aria-controls="tafel-werkzeuge" aria-selected="true">Werkzeuge <span>8</span></button>
+          <button type="button" role="tab" id="reiter-tex-funktionen" aria-controls="tafel-tex-funktionen" aria-selected="false" tabindex="-1">Funktionen <span>5</span></button>
+        </div>
+
+        <div class="mod-tafel" id="tafel-werkzeuge" role="tabpanel" aria-labelledby="reiter-werkzeuge">
+          <div class="bliste">
+            <div class="beintrag"><code>Bohrhammer</code><span>Spitzhacke umbenennen</span></div>
+            <div class="beintrag"><code>Flex</code><span>Spitzhacke umbenennen</span></div>
+            <div class="beintrag"><code>Kernbohrer</code><span>Spitzhacke umbenennen</span></div>
+            <div class="beintrag"><code>Presslufthammer</code><span>Spitzhacke umbenennen</span></div>
+            <div class="beintrag"><code>Kettensäge</code><span>Axt umbenennen</span></div>
+            <div class="beintrag"><code>Cuttermesser</code><span>Schwert umbenennen</span></div>
+            <div class="beintrag"><code>Seitenschneider</code><span>Schere umbenennen</span></div>
+            <div class="beintrag"><code>Werkzeugkasten</code><span>Shulkerkiste umbenennen</span></div>
+          </div>
+        </div>
+
+        <div class="mod-tafel" id="tafel-tex-funktionen" role="tabpanel" aria-labelledby="reiter-tex-funktionen" hidden>
+          <div class="fgruppe">
+            <span class="klein">Aussehen</span>
+            <div class="fliste">
+              <div class="feintrag"><h4>3D in der Hand</h4><p>In der Hand siehst du ein echtes 3D-Modell. Im Inventar, am Boden und im Rahmen ein flaches Bild.</p></div>
+              <div class="feintrag"><h4>HD-Texturen</h4><p>Die 3D-Modelle haben extra feine Texturen mit vielen Details.</p></div>
+              <div class="feintrag"><h4>Echte Vorbilder</h4><p>Alle Werkzeuge sehen aus wie die von einer richtigen Baustelle.</p></div>
+            </div>
+          </div>
+          <div class="fgruppe">
+            <span class="klein">Benutzen</span>
+            <div class="fliste">
+              <div class="feintrag"><h4>Jedes Material</h4><p>Holz, Stein, Kupfer, Eisen, Gold, Diamant oder Netherit. Der Werkzeugkasten klappt mit jeder Shulkerfarbe.</p></div>
+              <div class="feintrag"><h4>Groß oder klein geschrieben</h4><p><code>Bohrhammer</code>, <code>bohrhammer</code> und <code>BOHRHAMMER</code> funktionieren alle. Ohne Namen bleibt alles normal.</p></div>
+            </div>
+          </div>
+        </div>
+        </div>
         </div>
       </div>
     </section>
@@ -1274,9 +1304,19 @@
         knopf.querySelector('span').textContent = auf ? 'Funktionen & Befehle ausblenden' : 'Alle Funktionen & Befehle ansehen';
       });
     })();
-    // Mod-Abschnitt: Reiter "Funktionen" / "Befehle" (auch mit Pfeiltasten)
+    // Texturen-Abschnitt: Werkzeuge & Funktionen erst auf Knopfdruck zeigen
     (function () {
-      var reiter = Array.prototype.slice.call(document.querySelectorAll('.mod-reiter [role="tab"]'));
+      var knopf = document.getElementById('tex-auf'), mehr = document.getElementById('tex-mehr');
+      knopf.addEventListener('click', function () {
+        var auf = mehr.hidden;
+        mehr.hidden = !auf;
+        knopf.setAttribute('aria-expanded', auf);
+        knopf.querySelector('span').textContent = knopf.getAttribute(auf ? 'data-auf' : 'data-zu');
+      });
+    })();
+    // Reiter bei Mod und Texturen (jede Reiter-Leiste für sich, auch mit Pfeiltasten)
+    document.querySelectorAll('.mod-reiter').forEach(function (leiste) {
+      var reiter = Array.prototype.slice.call(leiste.querySelectorAll('[role="tab"]'));
       function zeige(r) {
         reiter.forEach(function (x) {
           var an = x === r;
@@ -1293,7 +1333,7 @@
           zeige(n); n.focus();
         });
       });
-    })();
+    });
   </script>
 </body>
 </html>
