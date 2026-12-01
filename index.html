@@ -122,24 +122,31 @@
     @media (max-width: 860px) { .zwei-spalten { grid-template-columns: 1fr; } .kurskarte { min-height: 0; } }
 
     /* Mod-Download */
-    .modkarte .zahl { font-size: clamp(80px, 10vw, 120px); }
-    .modkarte .taste { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; border-radius: var(--r-klein); background: color-mix(in srgb, var(--akzent-ink) 14%, transparent); box-shadow: inset 0 -6px 0 color-mix(in srgb, var(--akzent-ink) 18%, transparent); }
+    .modkarte h3 { margin: 0 0 8px; font-size: clamp(28px, 3.2vw, 40px); line-height: 1.05; letter-spacing: var(--titel-abstand); font-weight: 700; }
     .modkarte .knopf { color: var(--akzent); background: var(--akzent-ink); margin-top: 18px; }
     .mod-meta { display: block; margin-top: 12px; font-size: .88rem; opacity: .8; }
     .mod-meta a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-    .schritt code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--bg3); color: var(--ink); }
+    .schritt code, .beintrag code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--bg3); color: var(--ink); white-space: nowrap; }
     .schritt a { color: var(--akzent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
-    .funktionen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
-    .funktion { display: flex; gap: 14px; align-items: flex-start; padding: 22px; border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); }
-    .funktion .symbol { width: 42px; height: 42px; border-radius: var(--r-klein); display: grid; place-items: center; flex: none; background: color-mix(in srgb, var(--akzent) 16%, transparent); color: var(--akzent); }
-    .funktion h3 { margin: 0 0 4px; font-size: 1.1rem; letter-spacing: -.01em; }
-    .funktion p { margin: 0; color: var(--mute); font-size: .94rem; }
-    .galerie { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 14px; }
-    .galerie figure { margin: 0; border-radius: var(--r); overflow: hidden; background: var(--bg2); border: 1px solid var(--line); }
-    .galerie img { display: block; width: 100%; height: auto; aspect-ratio: 854 / 480; object-fit: cover; image-rendering: pixelated; }
-    .galerie figcaption { padding: 12px 16px; font-size: .9rem; color: var(--mute); }
-    @media (max-width: 900px) { .funktionen { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 600px) { .funktionen, .galerie { grid-template-columns: 1fr; } }
+    /* Reiter: Funktionen / Befehle */
+    .mod-reiter { display: inline-flex; gap: 6px; padding: 5px; margin: 34px 0 14px; border-radius: var(--r-knopf); background: var(--bg2); border: 1px solid var(--line); }
+    .mod-reiter button { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: var(--r-knopf); font-weight: 600; font-size: .95rem; color: var(--mute); transition: background-color .2s, color .2s; }
+    .mod-reiter button:hover { color: var(--ink); }
+    .mod-reiter button span { font-size: .75rem; padding: 2px 8px; border-radius: var(--r-knopf); background: var(--bg3); color: var(--mute); }
+    .mod-reiter button[aria-selected="true"] { background: var(--akzent); color: var(--akzent-ink); }
+    .mod-reiter button[aria-selected="true"] span { background: color-mix(in srgb, var(--akzent-ink) 16%, transparent); color: var(--akzent-ink); }
+    .mod-tafel { border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); padding: 8px 28px; }
+    .fgruppe { padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .fgruppe:last-child { border-bottom: 0; }
+    .fliste { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 28px; margin-top: 14px; }
+    .feintrag h4 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+    .feintrag p { margin: 0; color: var(--mute); font-size: .93rem; }
+    .bliste { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; padding: 10px 0; }
+    .beintrag { display: grid; grid-template-columns: 150px 1fr; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line); }
+    .beintrag code { justify-self: start; color: var(--akzent); }
+    .beintrag span { color: var(--mute); font-size: .94rem; }
+    @media (max-width: 900px) { .fliste { grid-template-columns: 1fr 1fr; } .bliste { grid-template-columns: 1fr; } }
+    @media (max-width: 600px) { .fliste { grid-template-columns: 1fr; } .mod-tafel { padding: 4px 18px; } .beintrag { grid-template-columns: 1fr; gap: 4px; } }
 
     /* Mitmachen */
     .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -351,13 +358,13 @@
 
     <section class="abschnitt" id="mod" aria-label="ChatTools Mod">
       <div class="huelle">
-        <div class="kopfzeile-a auf"><div><span class="klein">Minecraft-Mod</span><h2>ChatTools</h2></div><p>Unsere kostenlose Mod für Fabric und LabyMod: Lager, Farm-Rechner, Gruppenchat, Wegpunkte und über 25 Befehle in einem Menü.</p></div>
+        <div class="kopfzeile-a auf"><div><span class="klein">Minecraft-Mod</span><h2>ChatTools</h2></div><p>Unsere kostenlose Mod für Fabric und LabyMod: Lager, Farm-Rechner, Gruppenchat, Wegpunkte und 30 Befehle in einem Menü.</p></div>
         <div class="zwei-spalten">
           <div class="kurskarte modkarte auf">
             <span class="klein">Kostenlos · Version 1.0.0</span>
-            <span class="zahl"><span class="taste">K</span></span>
             <div>
-              <p>Taste K drücken, und alles ist da. Für Minecraft 26.3.</p>
+              <h3>ChatTools herunterladen</h3>
+              <p>Für Minecraft 26.3. Im Spiel öffnet die Taste K das Menü.</p>
               <a class="knopf" href="mod/chattools-1.0.0.jar" download>Mod herunterladen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
               <span class="mod-meta">.jar · 175 KB · braucht <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a></span>
             </div>
@@ -365,22 +372,89 @@
           <div class="schritte auf">
             <div class="schritt"><span class="nr">1</span><div><h3>Fabric oder LabyMod</h3><p>Minecraft 26.3 mit dem Fabric Loader, oder LabyMod mit Fabric-Unterstützung.</p></div></div>
             <div class="schritt"><span class="nr">2</span><div><h3>In den mods-Ordner</h3><p>Leg <code>chattools-1.0.0.jar</code> und <a href="https://modrinth.com/mod/fabric-api" target="_blank" rel="noopener">Fabric API</a> in deinen <code>mods</code>-Ordner.</p></div></div>
-            <div class="schritt"><span class="nr">3</span><div><h3>Spielen</h3><p>Minecraft starten und K drücken. Alle Befehle findest du im Menü oder mit <code>/chattools help</code>.</p></div></div>
+            <div class="schritt"><span class="nr">3</span><div><h3>Spielen</h3><p>Minecraft starten und K drücken. Alle Befehle findest du auch mit <code>/chattools help</code>.</p></div></div>
           </div>
         </div>
-        <div class="funktionen">
-          <div class="funktion auf"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3z"/><path d="M3 7l2-4h14l2 4"/><path d="M10 11h4"/></svg></span><div><h3>Lager</h3><p>Kisten merken, Items suchen und sehen, in welcher Kiste was liegt. Auf Knopfdruck leuchtet die Kiste.</p></div></div>
-          <div class="funktion auf"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg></span><div><h3>Farm-Rechner</h3><p>Wie viel schafft deine Farm pro Stunde, und wann ist die Ausgabe-Kiste voll?</p></div></div>
-          <div class="funktion auf"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><div><h3>Gruppenchat</h3><p>Gruppen mit anderen ChatTools-Spielern, mit eigenem Fenster und Verlauf.</p></div></div>
-          <div class="funktion auf"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><h3>Wegpunkte</h3><p>Orte speichern, Navigation mit Pfeil und dein letzter Todespunkt.</p></div></div>
-          <div class="funktion auf"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 6h6"/><path d="M9 11h.01M12 11h.01M15 11h.01M9 15h.01M12 15h.01M15 15h.01"/></svg></span><div><h3>Rechner &amp; Timer</h3><p>Taschenrechner mit Stacks und Shulkern, Erinnerungen und Stoppuhr.</p></div></div>
-          <div class="funktion auf"><span class="symbol"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h3>To-dos &amp; Design</h3><p>Aufgaben in Ordnern, 10 Farbthemen, Hell-Modus und eigene Hintergrundfarbe.</p></div></div>
+
+        <div class="mod-reiter auf" role="tablist" aria-label="Was die Mod kann">
+          <button type="button" role="tab" id="reiter-funktionen" aria-controls="tafel-funktionen" aria-selected="true">Funktionen <span>18</span></button>
+          <button type="button" role="tab" id="reiter-befehle" aria-controls="tafel-befehle" aria-selected="false" tabindex="-1">Befehle <span>30</span></button>
         </div>
-        <div class="galerie">
-          <figure class="auf"><img src="mod/lager_items.png" alt="Lager-Tab der Mod mit allen Items aus den Kisten" width="854" height="480" loading="lazy"><figcaption>Lager: alle Items aus deinen Kisten, mit Suche</figcaption></figure>
-          <figure class="auf"><img src="mod/lager_leuchten.png" alt="Zwei Kisten mit leuchtenden Lichtsäulen in Minecraft" width="854" height="480" loading="lazy"><figcaption>„Zeigen“ lässt die Kisten kurz leuchten</figcaption></figure>
-          <figure class="auf"><img src="mod/farm_kiste.png" alt="Farm-Kiste mit Items pro Stunde neben dem Kistenfenster" width="854" height="480" loading="lazy"><figcaption>Farm-Rechner direkt an der Kiste</figcaption></figure>
-          <figure class="auf"><img src="mod/farm_details.png" alt="Farm-Details mit Items pro Stunde" width="854" height="480" loading="lazy"><figcaption>Jedes Item mit Rate pro Stunde</figcaption></figure>
+
+        <div class="mod-tafel" id="tafel-funktionen" role="tabpanel" aria-labelledby="reiter-funktionen">
+          <div class="fgruppe">
+            <span class="klein">Organisieren</span>
+            <div class="fliste">
+              <div class="feintrag"><h4>Lager</h4><p>Kisten, Fässer und Shulker zum Lager hinzufügen. Items suchen, sehen in welcher Kiste was liegt, und die Kiste kurz leuchten lassen.</p></div>
+              <div class="feintrag"><h4>Farm-Rechner</h4><p>Misst an der Ausgabe-Kiste, wie viele Items deine Farm pro Stunde schafft, und wann die Kiste voll ist.</p></div>
+              <div class="feintrag"><h4>Wegpunkte &amp; Navigation</h4><p>Orte speichern, teilen und mit Pfeil und Entfernung hin navigieren.</p></div>
+              <div class="feintrag"><h4>Todespunkt</h4><p>Wenn du stirbst, wird die Stelle automatisch gespeichert.</p></div>
+              <div class="feintrag"><h4>To-dos in Ordnern</h4><p>Aufgaben anlegen, abhaken und in eigene Ordner sortieren.</p></div>
+              <div class="feintrag"><h4>Timer &amp; Stoppuhr</h4><p>Erinnerungen wie „5 Minuten: Ofen fertig“ und eine Stoppuhr.</p></div>
+            </div>
+          </div>
+          <div class="fgruppe">
+            <span class="klein">Sozial &amp; Chat</span>
+            <div class="fliste">
+              <div class="feintrag"><h4>Gruppenchat</h4><p>Gruppen mit anderen ChatTools-Spielern, mit eigenem Fenster und Verlauf. Läuft über /msg.</p></div>
+              <div class="feintrag"><h4>Freunde-Ping</h4><p>Ein Ton, sobald ein Freund online kommt.</p></div>
+              <div class="feintrag"><h4>Chat-Werkzeuge</h4><p>Zeitstempel, Highlights mit Ton, Spieler stummschalten, Chatlog durchsuchen und Nachrichten kopieren.</p></div>
+              <div class="feintrag"><h4>Makros &amp; AFK</h4><p>Kurzbefehle speichern und eine automatische AFK-Antwort.</p></div>
+              <div class="feintrag"><h4>Emotes &amp; Regenbogentext</h4><p>Tableflip, Shrug und Co. sowie bunter Text mit Farbcodes.</p></div>
+            </div>
+          </div>
+          <div class="fgruppe">
+            <span class="klein">Infos &amp; Rechnen</span>
+            <div class="fliste">
+              <div class="feintrag"><h4>Übersicht</h4><p>Position, Biom, Uhrzeit, Spielzeit und mehr auf einen Blick.</p></div>
+              <div class="feintrag"><h4>Taschenrechner</h4><p>Mit Tastenfeld, Verlauf und Umrechnung in Stacks und Shulker.</p></div>
+              <div class="feintrag"><h4>Monster-Spawn</h4><p>Zeigt, ob an deiner Stelle Monster spawnen können, nach den echten Minecraft-Regeln.</p></div>
+              <div class="feintrag"><h4>Nether-Rechner &amp; Slime-Chunks</h4><p>Koordinaten zwischen Oberwelt und Nether umrechnen, Slime-Chunks finden.</p></div>
+              <div class="feintrag"><h4>Haltbarkeits-Warnung</h4><p>Warnt dich, bevor dein Werkzeug kaputtgeht.</p></div>
+            </div>
+          </div>
+          <div class="fgruppe">
+            <span class="klein">Design</span>
+            <div class="fliste">
+              <div class="feintrag"><h4>Eigenes Aussehen</h4><p>10 Farbthemen, Hell-Modus, Deckkraft und eine frei wählbare Hintergrundfarbe.</p></div>
+              <div class="feintrag"><h4>Alles im Menü</h4><p>Jede Funktion hat ihren eigenen Tab. Alles wird gespeichert.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mod-tafel" id="tafel-befehle" role="tabpanel" aria-labelledby="reiter-befehle" hidden>
+          <div class="bliste">
+            <div class="beintrag"><code>/chattools</code><span>Öffnet das Menü (oder Taste K)</span></div>
+            <div class="beintrag"><code>/calc</code><span>Taschenrechner, z. B. /calc 64*27+5</span></div>
+            <div class="beintrag"><code>/stacks</code><span>Items in Stacks und Shulker umrechnen</span></div>
+            <div class="beintrag"><code>/nether</code><span>Oberwelt ➜ Nether-Koordinaten</span></div>
+            <div class="beintrag"><code>/overworld</code><span>Nether ➜ Oberwelt-Koordinaten</span></div>
+            <div class="beintrag"><code>/dist</code><span>Entfernung und Richtung zu x z</span></div>
+            <div class="beintrag"><code>/biome</code><span>Aktuelles Biom</span></div>
+            <div class="beintrag"><code>/light</code><span>Lichtlevel und ob Monster spawnen können</span></div>
+            <div class="beintrag"><code>/slime</code><span>Slime-Chunk? Mit map und seed</span></div>
+            <div class="beintrag"><code>/clock</code><span>Echte Uhrzeit und Minecraft-Uhrzeit</span></div>
+            <div class="beintrag"><code>/wp</code><span>Wegpunkte: add, list, remove, nav, stop, share</span></div>
+            <div class="beintrag"><code>/lager</code><span>Lager: suche, add, remove</span></div>
+            <div class="beintrag"><code>/farm</code><span>Farm-Rechner: Items pro Stunde</span></div>
+            <div class="beintrag"><code>/deathpoint</code><span>Wo du zuletzt gestorben bist</span></div>
+            <div class="beintrag"><code>/share</code><span>Deine Koordinaten in den Chat schreiben</span></div>
+            <div class="beintrag"><code>/todo</code><span>To-dos: add, addto, folder, done, clear</span></div>
+            <div class="beintrag"><code>/friend</code><span>Freunde: add, remove, list</span></div>
+            <div class="beintrag"><code>/group</code><span>Gruppenchat: create, invite, open, leave, list</span></div>
+            <div class="beintrag"><code>/g</code><span>Schnell in eine Gruppe schreiben</span></div>
+            <div class="beintrag"><code>/copy</code><span>Letzte Chatnachricht kopieren</span></div>
+            <div class="beintrag"><code>/chatlog search</code><span>Alte Chatnachrichten durchsuchen</span></div>
+            <div class="beintrag"><code>/mute</code><span>Spieler nur bei dir ausblenden</span></div>
+            <div class="beintrag"><code>/highlight</code><span>Ton bei einem Wort im Chat</span></div>
+            <div class="beintrag"><code>/macro</code><span>Kurzbefehle speichern, ausführen mit /m</span></div>
+            <div class="beintrag"><code>/afk</code><span>AFK an/aus mit automatischer Antwort</span></div>
+            <div class="beintrag"><code>/emote</code><span>Emotes wie tableflip, shrug, lenny</span></div>
+            <div class="beintrag"><code>/rainbowtext</code><span>Bunter Text mit &amp;-Farbcodes</span></div>
+            <div class="beintrag"><code>/timer</code><span>Erinnerung, z. B. /timer 5m Ofen fertig</span></div>
+            <div class="beintrag"><code>/stopwatch</code><span>Stoppuhr: start, stop, reset</span></div>
+            <div class="beintrag"><code>/session</code><span>Wie lange du schon spielst</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1150,6 +1224,28 @@
         form.position.y = RUHIG ? 0 : Math.sin(t * 1.1) * 0.06;
         renderer.render(szene, kamera);
       })(t0);
+    })();
+  </script>
+  <script>
+    // Mod-Abschnitt: Reiter "Funktionen" / "Befehle" (auch mit Pfeiltasten)
+    (function () {
+      var reiter = Array.prototype.slice.call(document.querySelectorAll('.mod-reiter [role="tab"]'));
+      function zeige(r) {
+        reiter.forEach(function (x) {
+          var an = x === r;
+          x.setAttribute('aria-selected', an);
+          x.tabIndex = an ? 0 : -1;
+          document.getElementById(x.getAttribute('aria-controls')).hidden = !an;
+        });
+      }
+      reiter.forEach(function (r, i) {
+        r.addEventListener('click', function () { zeige(r); });
+        r.addEventListener('keydown', function (e) {
+          if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+          var n = reiter[(i + (e.key === 'ArrowRight' ? 1 : reiter.length - 1)) % reiter.length];
+          zeige(n); n.focus();
+        });
+      });
     })();
   </script>
 </body>
