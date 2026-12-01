@@ -159,6 +159,23 @@
     @media (max-width: 900px) { .fliste { grid-template-columns: 1fr 1fr; } .bliste { grid-template-columns: 1fr; } }
     @media (max-width: 600px) { .fliste { grid-template-columns: 1fr; } .mod-tafel { padding: 4px 18px; } .beintrag { grid-template-columns: 1fr; gap: 4px; } }
 
+    /* Skin-Werkstatt */
+    .skin-buehne { border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); padding: 24px 28px; display: flex; flex-direction: column; gap: 18px; }
+    .skin-ansichten { display: flex; justify-content: center; align-items: flex-end; gap: clamp(18px, 6vw, 64px); padding: 18px 0 6px; }
+    .skin-ansichten figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .skin-ansichten canvas { width: clamp(96px, 16vw, 144px); height: auto; aspect-ratio: 1 / 2; image-rendering: pixelated; filter: drop-shadow(0 14px 18px rgba(0,0,0,.35)); }
+    .skin-schalter { display: inline-flex; align-self: center; gap: 6px; padding: 5px; border-radius: var(--r-knopf); background: var(--bg3); }
+    .skin-schalter button { padding: 8px 16px; border-radius: var(--r-knopf); font-weight: 600; font-size: .9rem; color: var(--mute); }
+    .skin-schalter button[aria-pressed="true"] { background: var(--akzent); color: var(--akzent-ink); }
+    .skin-knoepfe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .modkarte .knopf.skin-runter { color: var(--akzent-ink); background: color-mix(in srgb, var(--akzent-ink) 14%, transparent); }
+    .modkarte .knopf[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+    .skin-meldung { margin: 12px 0 0; font-size: .9rem; font-weight: 600; min-height: 1.3em; }
+    .skin-eingabe { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .skin-buehne .schritt { padding: 14px 0 0; border-top: 1px solid var(--line); }
+    .skin-ablage { border-radius: var(--r); outline: 2px dashed transparent; outline-offset: 6px; transition: outline-color .2s; }
+    .skin-ablage.drueber { outline-color: var(--akzent); }
+
     /* Mitmachen */
     .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     .mitkarte { display: flex; justify-content: space-between; align-items: center; gap: 18px; text-align: left; padding: 28px; border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); transition: border-color .3s, transform .3s var(--ease); }
@@ -287,6 +304,7 @@
         <a href="#angebote">Angebote</a>
         <a href="#kurs">Kurs &amp; Ablauf</a>
         <a href="#mod">Downloads</a>
+        <a href="#skin">Skin</a>
         <a href="#mitmachen-bereich">Mitmachen</a>
       </nav>
       <div class="nav-rechts">
@@ -538,6 +556,38 @@
           </div>
         </div>
         </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="abschnitt" id="skin" aria-label="Skin-Werkstatt">
+      <div class="huelle">
+        <div class="kopfzeile-a auf"><div><span class="klein">Skin-Werkstatt</span><h2>Dein Skin mit Helm &amp; Weste</h2></div><p>Lade deinen Minecraft-Skin hoch. Wir setzen dir einen Bauhelm und eine Warnweste auf die äußere Schicht. Dein Skin darunter bleibt, wie er ist.</p></div>
+        <div class="zwei-spalten skin-ablage" id="skin-ablage">
+          <div class="kurskarte modkarte auf">
+            <span class="klein">Kostenlos · Läuft nur in deinem Browser</span>
+            <div>
+              <h3>Baustellen-Skin</h3>
+              <p>Dein Skin wird nirgendwo hochgeladen. Alles passiert direkt hier auf deinem Gerät.</p>
+              <input type="file" id="skin-datei" class="skin-eingabe" accept="image/png">
+              <div class="skin-knoepfe">
+                <label class="knopf" for="skin-datei" style="margin-top:0;cursor:pointer">Skin hochladen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V9"/><path d="m7 14 5-5 5 5"/><path d="M5 3h14"/></svg></label>
+                <a class="knopf skin-runter" id="skin-runter" href="#" download="skin-baustelle.png" aria-disabled="true" style="margin-top:0">Herunterladen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></a>
+              </div>
+              <p class="skin-meldung" id="skin-meldung" role="status" aria-live="polite">Noch kein Skin hochgeladen. Rechts siehst du ein Beispiel.</p>
+            </div>
+          </div>
+          <div class="skin-buehne auf">
+            <div class="skin-ansichten">
+              <figure><canvas id="skin-vorne" width="160" height="320" aria-label="Vorschau von vorne"></canvas><figcaption class="klein">Vorne</figcaption></figure>
+              <figure><canvas id="skin-hinten" width="160" height="320" aria-label="Vorschau von hinten"></canvas><figcaption class="klein">Hinten</figcaption></figure>
+            </div>
+            <div class="skin-schalter" role="group" aria-label="Vorschau">
+              <button type="button" id="skin-mit" aria-pressed="true">Mit Helm &amp; Weste</button>
+              <button type="button" id="skin-ohne" aria-pressed="false">Vorher</button>
+            </div>
+            <div class="schritt"><span class="nr">✓</span><div><h3>So nutzt du ihn</h3><p>Herunterladen und im Minecraft Launcher unter <code>Skins</code> ➜ <code>Neuer Skin</code> auswählen. Nimm dasselbe Modell wie vorher (Klassisch oder Schmal). Du kannst die PNG-Datei auch einfach hier reinziehen.</p></div></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1350,6 +1400,122 @@
         });
       });
     });
+    // Skin-Werkstatt: Bauhelm + Warnweste auf die äußere Schicht des Skins setzen
+    (function () {
+      var VORLAGE = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAACW0lEQVR4AexYS0rEQBDtDAMudDd7EfQsnsFLuPAkLryEZ/AmooK4n50uhIE4DwlWKp28jpWGTlPCY7q+qXpVMTPZBPK33+5bC0h6am4PoQVenn8/9ZkmIA6UABK/erMTsPoRGhvwDTASuPpw34DVj9DYwIY94435A8uP5/oU2PWnYqVt7HtEEbfA61sIMcjmry7/JHmGNhYLHWwMRRCAhmJgxXf2WCx0nX3qswgCpgqErdmGJgbYrEgiYHfYDa4T0w2cDArZ8Fga6YPzmB/0ciPkOYmA4z8y5Oghpus5JAooPIbE8J5bLA/TJRGAq2DiEtDVgGQCMHGJtTav694cp9pIaActS9/YWfsz+Uhq733DXP+58Tp/8gbowFpkJ6CWSf63j8FvAZZI33NaZvHMrvNpeW488/dbgDFUu903oPYJs/58AxhDtdt9A2qfMOvPN4AxVLu9+g1gAxy8D4j9xp+rO7s/DzomptM+OWRKAHOo3e63QO0TZv0VsQHfD6etLjSm0z5LyEUQoBvBSxCtyyVnI0BOUJ7HGpE+eGKM+S2tNxMgC8cZ6IrEGbDIXWyuTzMBKAxNAjinAL5Aim9un0UIyF1kzvxOgJXdp4vHkBPW+li8eQOu329CTrAGrHYzATmnj9zWBlm8mYCc00du1oDVbibAWsDS8XPzmQk4uf1qJD7vPsIUpG/srGPxtVhiboPM30wAu0Dpdieg9Anlrs+8AfL+xJkVDJ8pzI1n/sxuJoBdoHS7E1D6hHLX5xuQm+HS8/sGlD6h3PX5BuRmuPT8vgGlT4jVZ7X/AAAA///JOnkZAAAABklEQVQDAIyoyT9q2C8PAAAAAElFTkSuQmCC';
+      // Bereiche der äußeren Schicht, die aus der Vorlage kommen: Kopf (Hut) und Körper (Jacke)
+      var BEREICHE = [[32, 0, 32, 16], [16, 32, 24, 16]];
+      var vorne = document.getElementById('skin-vorne'), hinten = document.getElementById('skin-hinten');
+      var datei = document.getElementById('skin-datei'), runter = document.getElementById('skin-runter');
+      var meldung = document.getElementById('skin-meldung'), ablage = document.getElementById('skin-ablage');
+      var knopfMit = document.getElementById('skin-mit'), knopfOhne = document.getElementById('skin-ohne');
+      var vorlage = null, original = null, ergebnis = null, mitHelm = true, url = null;
+
+      function leinwand(b, h) { var c = document.createElement('canvas'); c.width = b; c.height = h; return c; }
+      function bildLaden(src) {
+        return new Promise(function (ja, nein) { var i = new Image(); i.onload = function () { ja(i); }; i.onerror = nein; i.src = src; });
+      }
+
+      // Alte 64x32-Skins auf 64x64 bringen (linker Arm und linkes Bein gespiegelt)
+      function auf64(bild) {
+        var c = leinwand(64, 64), x = c.getContext('2d');
+        x.drawImage(bild, 0, 0);
+        if (bild.height === 32) {
+          x.save(); x.scale(-1, 1);
+          x.drawImage(bild, 0, 16, 16, 16, -32, 48, 16, 16);
+          x.drawImage(bild, 40, 16, 16, 16, -48, 48, 16, 16);
+          x.restore();
+        }
+        return c;
+      }
+
+      // Helm und Weste aus der Vorlage über die äußere Schicht legen. Pink = Platzhalter, wird übersprungen.
+      function umbauen(skin) {
+        var c = leinwand(64, 64), x = c.getContext('2d');
+        x.drawImage(skin, 0, 0);
+        var ziel = x.getImageData(0, 0, 64, 64), v = vorlage.getContext('2d').getImageData(0, 0, 64, 64).data;
+        BEREICHE.forEach(function (b) {
+          for (var y = b[1]; y < b[1] + b[3]; y++) for (var px = b[0]; px < b[0] + b[2]; px++) {
+            var i = (y * 64 + px) * 4;
+            if (v[i + 3] === 0 || (v[i] === 237 && v[i + 1] === 4 && v[i + 2] === 237)) continue;
+            ziel.data[i] = v[i]; ziel.data[i + 1] = v[i + 1]; ziel.data[i + 2] = v[i + 2]; ziel.data[i + 3] = v[i + 3];
+          }
+        });
+        x.putImageData(ziel, 0, 0);
+        return c;
+      }
+
+      // Schmale Arme (Alex) erkennen: Pixel rechts neben dem Arm ist durchsichtig
+      function schmal(skin) { return skin.getContext('2d').getImageData(54, 20, 1, 1).data[3] === 0; }
+
+      function zeichne(ctx, skin, teile) {
+        ctx.imageSmoothingEnabled = false;
+        ctx.clearRect(0, 0, 160, 320);
+        teile.forEach(function (t) { ctx.drawImage(skin, t[0], t[1], t[2], t[3], t[4] * 10, t[5] * 10, t[2] * 10, t[3] * 10); });
+      }
+
+      function ansicht(skin) {
+        var a = schmal(skin) ? 3 : 4;
+        // [Quelle x, y, Breite, Höhe, Ziel x, y] in Skin-Pixeln: erst Grundschicht, dann äußere Schicht
+        zeichne(vorne.getContext('2d'), skin, [
+          [8, 8, 8, 8, 4, 0], [20, 20, 8, 12, 4, 8], [44, 20, a, 12, 4 - a, 8], [36, 52, a, 12, 12, 8], [4, 20, 4, 12, 4, 20], [20, 52, 4, 12, 8, 20],
+          [40, 8, 8, 8, 4, 0], [20, 36, 8, 12, 4, 8], [44, 36, a, 12, 4 - a, 8], [52, 52, a, 12, 12, 8], [4, 36, 4, 12, 4, 20], [4, 52, 4, 12, 8, 20]
+        ]);
+        zeichne(hinten.getContext('2d'), skin, [
+          [24, 8, 8, 8, 4, 0], [32, 20, 8, 12, 4, 8], [40 + a, 52, a, 12, 4 - a, 8], [48 + a, 20, a, 12, 12, 8], [28, 52, 4, 12, 4, 20], [12, 20, 4, 12, 8, 20],
+          [56, 8, 8, 8, 4, 0], [32, 36, 8, 12, 4, 8], [56 + a, 52, a, 12, 4 - a, 8], [48 + a, 36, a, 12, 12, 8], [12, 52, 4, 12, 4, 20], [12, 36, 4, 12, 8, 20]
+        ]);
+      }
+
+      function aktualisiere() {
+        if (!original) return;
+        ansicht(mitHelm ? ergebnis : original);
+        knopfMit.setAttribute('aria-pressed', mitHelm); knopfOhne.setAttribute('aria-pressed', !mitHelm);
+      }
+
+      function setzeSkin(bild, echt, name) {
+        original = auf64(bild);
+        ergebnis = umbauen(original);
+        mitHelm = true; aktualisiere();
+        if (!echt) return;
+        var basis = (name || 'skin').replace(/\.png$/i, '').replace(/[^\w-]+/g, '_').slice(0, 40) || 'skin';
+        ergebnis.toBlob(function (blob) {
+          if (url) URL.revokeObjectURL(url);
+          url = URL.createObjectURL(blob);
+          runter.href = url; runter.download = basis + '-baustelle.png'; runter.setAttribute('aria-disabled', 'false');
+        }, 'image/png');
+        meldung.textContent = 'Fertig! Dein Skin hat jetzt Helm und Weste.';
+      }
+
+      function dateiNehmen(f) {
+        if (!f) return;
+        if (!/png$/i.test(f.type) && !/\.png$/i.test(f.name)) { meldung.textContent = 'Bitte eine PNG-Datei nehmen (so sind Minecraft-Skins gespeichert).'; return; }
+        var leser = new FileReader();
+        leser.onload = function () {
+          bildLaden(leser.result).then(function (b) {
+            if (b.width !== 64 || (b.height !== 64 && b.height !== 32)) { meldung.textContent = 'Das ist kein Minecraft-Skin. Er muss 64 × 64 Pixel groß sein (dieser hat ' + b.width + ' × ' + b.height + ').'; return; }
+            setzeSkin(b, true, f.name);
+          }, function () { meldung.textContent = 'Das Bild konnte nicht geöffnet werden.'; });
+        };
+        leser.readAsDataURL(f);
+      }
+
+      datei.addEventListener('change', function () { dateiNehmen(datei.files[0]); datei.value = ''; });
+      ['dragenter', 'dragover'].forEach(function (n) { ablage.addEventListener(n, function (e) { e.preventDefault(); ablage.classList.add('drueber'); }); });
+      ['dragleave', 'drop'].forEach(function (n) { ablage.addEventListener(n, function (e) { e.preventDefault(); ablage.classList.remove('drueber'); }); });
+      ablage.addEventListener('drop', function (e) { dateiNehmen(e.dataTransfer.files[0]); });
+      knopfMit.addEventListener('click', function () { mitHelm = true; aktualisiere(); });
+      knopfOhne.addEventListener('click', function () { mitHelm = false; aktualisiere(); });
+
+      // Vorlage laden; als Beispiel OderDeckels Skin zeigen (wenn der nicht lesbar ist: die Vorlage selbst)
+      bildLaden(VORLAGE).then(function (v) {
+        vorlage = leinwand(64, 64); vorlage.getContext('2d').drawImage(v, 0, 0);
+        return bildLaden('skin.png').then(function (b) {
+          auf64(b).getContext('2d').getImageData(0, 0, 1, 1);
+          setzeSkin(b, false);
+        }).catch(function () { setzeSkin(v, false); });
+      });
+    })();
   </script>
 </body>
 </html>
