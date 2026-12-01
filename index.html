@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="de" data-thema="nacht" data-ecken="rund" data-schrift="modern">
+<html lang="de" data-thema="graphit" data-ecken="rund" data-schrift="modern">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Topf Oder Deckel GmbH – Bauen, Sammeln, Verdrahten</title>
   <meta name="description" content="Bauprojekte, Ressourcen, Redstone-Hilfe und eigene Texturen für Minecraft. Fair bezahlt in Diamanten oder Cent.">
-  <meta name="theme-color" content="#0b0b10">
+  <meta name="theme-color" content="#0f1115">
   <script>
     // Gespeichertes Design sofort setzen (bevor die Seite gezeichnet wird, damit nichts flackert)
     try { var d = JSON.parse(localStorage.getItem('design') || '{}'); ['thema', 'ecken', 'schrift'].forEach(function (k) { if (d[k]) document.documentElement.setAttribute('data-' + k, d[k]); }); } catch (x) {}
@@ -20,6 +20,9 @@
     [data-thema="pink"]   { --bg: #1a0b1c; --bg2: #26112a; --bg3: #321638; --ink: #fff0fb; --mute: #c9a3c6; --line: rgba(255, 240, 251, .12); --akzent: #ec05ec; --akzent-ink: #ffffff; --glut: rgba(236, 5, 236, .3); }
     [data-thema="creeper"]{ --bg: #0d1a10; --bg2: #142619; --bg3: #1b3222; --ink: #eaf7ec; --mute: #8fb59a; --line: rgba(234, 247, 236, .1); --akzent: #4caf50; --akzent-ink: #06140a; --glut: rgba(76, 175, 80, .28); }
     [data-thema="ozean"]  { --bg: #071624; --bg2: #0d2236; --bg3: #132c45; --ink: #e8f3ff; --mute: #8fb0cc; --line: rgba(232, 243, 255, .1); --akzent: #38bdf8; --akzent-ink: #04121f; --glut: rgba(56, 189, 248, .26); }
+    [data-thema="graphit"] { --bg: #0f1115; --bg2: #171a21; --bg3: #20242d; --ink: #eceef2; --mute: #8b93a3; --line: rgba(236, 238, 242, .08); --akzent: #f2b84b; --akzent-ink: #17130a; --glut: rgba(242, 184, 75, .2); }
+    [data-thema="weiss"]   { --bg: #ffffff; --bg2: #f6f6f4; --bg3: #ececea; --ink: #111214; --mute: #6b6d73; --line: rgba(17, 18, 20, .09); --akzent: #111214; --akzent-ink: #ffffff; --glut: rgba(17, 18, 20, .07); }
+    [data-thema="weiss"] { color-scheme: light; }
     [data-ecken="rund"]   { --r: 22px; --r-klein: 12px; --r-knopf: 999px; }
     [data-ecken="eckig"]  { --r: 0px; --r-klein: 0px; --r-knopf: 0px; }
     [data-schrift="modern"] { --font: "Inter Tight", "Helvetica Neue", Arial, system-ui, sans-serif; --titel-abstand: -.045em; }
@@ -140,7 +143,7 @@
     .design-kopf { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .design-kopf strong { font-size: 1.05rem; }
     .design h4 { margin: 14px 0 8px; }
-    .themen { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+    .themen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 8px; }
     .thema-wahl { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .72rem; color: var(--mute); }
     .thema-wahl i { width: 100%; aspect-ratio: 1; border-radius: var(--r-klein); border: 2px solid transparent; display: grid; place-items: center; transition: border-color .2s, transform .2s; }
     .thema-wahl i::after { content: ""; width: 42%; height: 42%; border-radius: var(--r-klein); background: var(--vorschau-akzent); }
@@ -226,7 +229,7 @@
     .detail h3 { font-family: var(--font); font-weight: 700; font-size: 1.3rem; }
     .rund { width: 40px; height: 40px; border-radius: var(--r-knopf); display: grid; place-items: center; background: var(--bg3); }
     .angebot, .karte2, .detail, .ergebnis, textarea.eingabe, .bald, .weg, .textknopf { border-radius: var(--r-klein); }
-    [data-thema="hell"] select.eingabe { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2315151a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
+    [data-thema="hell"] select.eingabe, [data-thema="weiss"] select.eingabe { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2315151a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); }
     select.eingabe option { background: var(--bg2); color: var(--ink); }
     .ergebnis pre { background: var(--bg); }
     .bald { background: color-mix(in srgb, var(--akzent) 12%, transparent); color: var(--ink); }
@@ -264,6 +267,8 @@
       <button type="button" class="thema-wahl" data-wert="pink" aria-pressed="false"><i style="background:#26112a;--vorschau-akzent:#ec05ec"></i>Pink</button>
       <button type="button" class="thema-wahl" data-wert="creeper" aria-pressed="false"><i style="background:#142619;--vorschau-akzent:#4caf50"></i>Creeper</button>
       <button type="button" class="thema-wahl" data-wert="ozean" aria-pressed="false"><i style="background:#0d2236;--vorschau-akzent:#38bdf8"></i>Ozean</button>
+      <button type="button" class="thema-wahl" data-wert="graphit" aria-pressed="false"><i style="background:#171a21;--vorschau-akzent:#f2b84b"></i>Graphit</button>
+      <button type="button" class="thema-wahl" data-wert="weiss" aria-pressed="false"><i style="background:#ffffff;--vorschau-akzent:#111214;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)"></i>Weiß</button>
     </div>
     <h4 class="klein">Ecken</h4>
     <div class="schalter" data-gruppe="ecken"><button type="button" data-wert="rund" aria-pressed="false">Rund</button><button type="button" data-wert="eckig" aria-pressed="false">Eckig</button></div>
@@ -983,10 +988,10 @@
     // =====================================================================
     //  Design-Menü: Farbthema, Ecken, Schrift (wird im Browser gespeichert)
     // =====================================================================
-    var STANDARD = { thema: 'nacht', ecken: 'rund', schrift: 'modern' };
+    var STANDARD = { thema: 'graphit', ecken: 'rund', schrift: 'modern' };
     var design = {};
     try { design = JSON.parse(localStorage.getItem('design') || '{}'); } catch (x) {}
-    var THEMA_FARBE = { nacht: '#0b0b10', hell: '#f6f4ef', pink: '#1a0b1c', creeper: '#0d1a10', ozean: '#071624' };
+    var THEMA_FARBE = { nacht: '#0b0b10', hell: '#f6f4ef', pink: '#1a0b1c', creeper: '#0d1a10', ozean: '#071624', graphit: '#0f1115', weiss: '#ffffff' };
     function wendeAn() {
       Object.keys(STANDARD).forEach(function (k) { document.documentElement.setAttribute('data-' + k, design[k] || STANDARD[k]); });
       document.querySelector('meta[name=theme-color]').setAttribute('content', THEMA_FARBE[design.thema || STANDARD.thema]);
