@@ -488,7 +488,7 @@
           </div>
         </div>
 
-        <button type="button" class="knopf zweit mod-auf" id="tex-auf" aria-expanded="false" aria-controls="tex-mehr" data-zu="Werkzeuge, Funktionen &amp; eigene Idee ansehen" data-auf="Werkzeuge, Funktionen &amp; eigene Idee ausblenden"><span>Werkzeuge, Funktionen &amp; eigene Idee ansehen</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="knopf zweit mod-auf" id="tex-auf" aria-expanded="false" aria-controls="tex-mehr" data-zu="Werkzeuge, Funktionen &amp; Ideen ansehen" data-auf="Werkzeuge, Funktionen &amp; Ideen ausblenden"><span>Werkzeuge, Funktionen &amp; Ideen ansehen</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="tex-mehr" class="mehr-bereich" hidden>
         <div class="mod-reiter" role="tablist" aria-label="Was das Texturenpaket kann">
           <button type="button" role="tab" id="reiter-werkzeuge" aria-controls="tafel-werkzeuge" aria-selected="true">Werkzeuge <span>8</span></button>
@@ -531,8 +531,8 @@
           <div class="idee-tafel">
             <span class="symbol" data-icon-slot="palette"></span>
             <div>
-              <h4>Deine Idee als eigenes Item</h4>
-              <p>Dir fehlt ein Werkzeug? Sag uns, welches Item es werden soll, wie es heißen soll und wie es aussehen soll. Vielleicht ist es bald im Paket.</p>
+              <h4>Deine Idee, egal was</h4>
+              <p>Ob Essen, Werkzeug, Waffe, Rüstung, Block oder Cowboyhut: Du kannst uns alles vorschlagen. Sag uns, was es sein soll, wie es heißen soll und wie es aussehen soll.</p>
             </div>
             <button type="button" class="knopf" data-angebot="3">Idee einreichen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
@@ -569,7 +569,7 @@
         <button type="button" class="angebot" role="tab" aria-selected="true" aria-controls="formkarte" data-modus="aufgabe" data-kanal="bauprojekte" data-icon="hammer" data-titel="Bauprojekte" data-text="Wir helfen dir bei deinem Bauprojekt, von der ersten Idee bis zum letzten Block, oder bauen deine Base, Burg oder dein Haus mit dir weiter aus.">Bauprojekte</button>
         <button type="button" class="angebot" role="tab" aria-selected="false" aria-controls="formkarte" tabindex="-1" data-modus="material" data-kanal="material" data-icon="box" data-titel="Blöcke, Items &amp; Ressourcen" data-text="Verschiedene Blöcke und Baumaterialien, nützliche Items und gesammelte Ressourcen. Wir sammeln sie für dich, damit du direkt weiterbauen kannst.">Ressourcen</button>
         <button type="button" class="angebot" role="tab" aria-selected="false" aria-controls="formkarte" tabindex="-1" data-modus="aufgabe" data-kanal="redstone" data-icon="zap" data-titel="Redstone-Hilfe" data-text="Hilfe bei Redstone-Schaltungen, automatischen Türen, Farmen und Maschinen.">Redstone</button>
-        <button type="button" class="angebot" role="tab" aria-selected="false" aria-controls="formkarte" tabindex="-1" data-modus="textur" data-kanal="textur" data-icon="palette" data-titel="Textur-Ideen" data-text="Du hast eine Idee für eine eigene Textur? Sag uns, für welches Item, wie es heißen soll und was daraus werden soll.">Texturen</button>
+        <button type="button" class="angebot" role="tab" aria-selected="false" aria-controls="formkarte" tabindex="-1" data-modus="textur" data-kanal="textur" data-icon="palette" data-titel="Textur-Ideen" data-text="Du hast eine Idee für eine eigene Textur? Egal ob Essen, Werkzeug, Rüstung, Block oder Cowboyhut, schlag uns einfach alles vor. Sag uns, auf welches Item es soll, wie es heißen soll und wie es aussehen soll.">Texturen</button>
         <button type="button" class="angebot" role="tab" aria-selected="false" aria-controls="formkarte" tabindex="-1" data-modus="hitman" data-kanal="hitman" data-icon="crosshair" data-titel="Hitman (Coming soon)" data-text="Hitman-Aufträge in Minecraft: Nenne dein Ziel und deine Preisvorstellung. Coming soon, bald kannst du hier bestellen!">Hitman <span class="etikett">Bald</span></button>
       </div>
 
@@ -612,17 +612,17 @@
           <fieldset id="feld-textur" hidden disabled>
             <div class="zwei">
               <div class="feld">
-                <label class="lbl" for="t-item">Welches Item?</label>
-                <input class="eingabe" id="t-item" maxlength="60" placeholder="z. B. Diamantspitzhacke" list="bloecke" autocomplete="off" required>
+                <label class="lbl" for="t-item">Auf welches Item?</label>
+                <input class="eingabe" id="t-item" maxlength="60" placeholder="z. B. Lederhelm, Brot, Spitzhacke ..." list="bloecke" autocomplete="off" required>
               </div>
               <div class="feld">
                 <label class="lbl" for="t-name">Wie soll es heißen?</label>
-                <input class="eingabe" id="t-name" maxlength="60" placeholder="z. B. Bohrhammer" autocomplete="off" required>
+                <input class="eingabe" id="t-name" maxlength="60" placeholder="z. B. Cowboyhut" autocomplete="off" required>
               </div>
             </div>
             <div class="feld">
-              <label class="lbl" for="t-idee">Was soll daraus werden?</label>
-              <textarea class="eingabe" id="t-idee" maxlength="1200" placeholder="Farben, Form, Vorbild ..." required></textarea>
+              <label class="lbl" for="t-idee">Wie soll es aussehen?</label>
+              <textarea class="eingabe" id="t-idee" maxlength="1200" placeholder="Farben, Form, Vorbild, alles was dir einfällt ..." required></textarea>
             </div>
           </fieldset>
 
