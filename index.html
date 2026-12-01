@@ -93,7 +93,7 @@
     .kopfzeile-a p { margin: 0; max-width: 40ch; color: var(--mute); }
 
     /* Angebote */
-    .raster { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .raster { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
     .angebotskarte { position: relative; display: flex; flex-direction: column; gap: 14px; text-align: left; padding: 24px; border-radius: var(--r); background: var(--bg2); border: 1px solid var(--line); transition: transform .3s var(--ease), border-color .3s; min-height: 220px; }
     .angebotskarte:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--akzent) 55%, transparent); }
     .angebotskarte .symbol { width: 46px; height: 46px; border-radius: var(--r-klein); display: grid; place-items: center; background: color-mix(in srgb, var(--akzent) 16%, transparent); color: var(--akzent); }
@@ -129,6 +129,11 @@
     .schritt code, .beintrag code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .88em; padding: 2px 6px; border-radius: 6px; background: var(--bg3); color: var(--ink); white-space: nowrap; }
     .schritt a { color: var(--akzent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     /* Reiter: Funktionen / Befehle */
+    .idee-tafel { display: grid; grid-template-columns: auto 1fr auto; gap: 20px; align-items: center; padding: 22px 0; }
+    .idee-tafel .symbol { width: 46px; height: 46px; border-radius: var(--r-klein); display: grid; place-items: center; background: color-mix(in srgb, var(--akzent) 16%, transparent); color: var(--akzent); }
+    .idee-tafel h4 { margin: 0 0 4px; font-size: 1.05rem; letter-spacing: -.01em; }
+    .idee-tafel p { margin: 0; color: var(--mute); font-size: .93rem; max-width: 60ch; }
+    @media (max-width: 700px) { .idee-tafel { grid-template-columns: 1fr; justify-items: start; } }
     .tex-block { margin-top: 64px; padding-top: 48px; border-top: 1px solid var(--line); }
     .modkarte .mod-meta code, .feintrag code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9em; }
     .mod-auf { margin-top: 22px; }
@@ -323,7 +328,7 @@
             <a class="knopf zweit" href="#angebote">Angebote ansehen</a>
           </div>
           <div class="kurz-fakten">
-            <div><b>5</b><span>Angebote</span></div>
+            <div><b>4</b><span>Angebote</span></div>
             <div><b><span class="zaehler">16</span> ◆</b><span>= 1 Cent</span></div>
             <div><b>Discord</b><span>Antwort direkt</span></div>
           </div>
@@ -342,7 +347,6 @@
           <button type="button" class="angebotskarte auf" data-angebot="0"><span class="symbol" data-icon-slot="hammer"></span><h3>Bauprojekte</h3><p>Base, Burg oder Haus: von der ersten Idee bis zum letzten Block.</p><span class="mehr">Anfragen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
           <button type="button" class="angebotskarte auf" data-angebot="1"><span class="symbol" data-icon-slot="box"></span><h3>Ressourcen</h3><p>Blöcke, Items und Baumaterial, gesammelt für dich.</p><span class="mehr">Bestellen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
           <button type="button" class="angebotskarte auf" data-angebot="2"><span class="symbol" data-icon-slot="zap"></span><h3>Redstone</h3><p>Schaltungen, automatische Türen, Farmen und Maschinen.</p><span class="mehr">Anfragen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
-          <button type="button" class="angebotskarte auf" data-angebot="3"><span class="symbol" data-icon-slot="palette"></span><h3>Texturen</h3><p>Deine Idee als eigenes Item: Name, Aussehen, Vorbild.</p><span class="mehr">Idee einreichen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
           <button type="button" class="angebotskarte dezent auf" data-angebot="4"><span class="symbol" data-icon-slot="crosshair"></span><h3>Hitman <span class="abzeichen" id="hitman-etikett">Bald</span></h3><p id="hitman-text">Aufträge in Minecraft: Ziel nennen, Preis vorschlagen. Bald verfügbar.</p><span class="mehr">Ansehen <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></span></button>
         </div>
       </div>
@@ -484,11 +488,12 @@
           </div>
         </div>
 
-        <button type="button" class="knopf zweit mod-auf" id="tex-auf" aria-expanded="false" aria-controls="tex-mehr" data-zu="Alle Werkzeuge &amp; Funktionen ansehen" data-auf="Werkzeuge &amp; Funktionen ausblenden"><span>Alle Werkzeuge &amp; Funktionen ansehen</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <button type="button" class="knopf zweit mod-auf" id="tex-auf" aria-expanded="false" aria-controls="tex-mehr" data-zu="Werkzeuge, Funktionen &amp; eigene Idee ansehen" data-auf="Werkzeuge, Funktionen &amp; eigene Idee ausblenden"><span>Werkzeuge, Funktionen &amp; eigene Idee ansehen</span> <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
         <div id="tex-mehr" class="mehr-bereich" hidden>
         <div class="mod-reiter" role="tablist" aria-label="Was das Texturenpaket kann">
           <button type="button" role="tab" id="reiter-werkzeuge" aria-controls="tafel-werkzeuge" aria-selected="true">Werkzeuge <span>8</span></button>
           <button type="button" role="tab" id="reiter-tex-funktionen" aria-controls="tafel-tex-funktionen" aria-selected="false" tabindex="-1">Funktionen <span>5</span></button>
+          <button type="button" role="tab" id="reiter-tex-idee" aria-controls="tafel-tex-idee" aria-selected="false" tabindex="-1">Eigene Idee</button>
         </div>
 
         <div class="mod-tafel" id="tafel-werkzeuge" role="tabpanel" aria-labelledby="reiter-werkzeuge">
@@ -519,6 +524,17 @@
               <div class="feintrag"><h4>Jedes Material</h4><p>Holz, Stein, Kupfer, Eisen, Gold, Diamant oder Netherit. Der Werkzeugkasten klappt mit jeder Shulkerfarbe.</p></div>
               <div class="feintrag"><h4>Groß oder klein geschrieben</h4><p><code>Bohrhammer</code>, <code>bohrhammer</code> und <code>BOHRHAMMER</code> funktionieren alle. Ohne Namen bleibt alles normal.</p></div>
             </div>
+          </div>
+        </div>
+
+        <div class="mod-tafel" id="tafel-tex-idee" role="tabpanel" aria-labelledby="reiter-tex-idee" hidden>
+          <div class="idee-tafel">
+            <span class="symbol" data-icon-slot="palette"></span>
+            <div>
+              <h4>Deine Idee als eigenes Item</h4>
+              <p>Dir fehlt ein Werkzeug? Sag uns, welches Item es werden soll, wie es heißen soll und wie es aussehen soll. Vielleicht ist es bald im Paket.</p>
+            </div>
+            <button type="button" class="knopf" data-angebot="3">Idee einreichen <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
           </div>
         </div>
         </div>
