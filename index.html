@@ -259,6 +259,7 @@
     .textknopf svg { width: 16px; height: 16px; }
     .preis { display: grid; grid-template-columns: 1fr 150px; gap: 18px; }
     .hinweis { display: flex; gap: 8px; align-items: flex-start; color: var(--mute); font-size: .88rem; margin: 10px 0 0; }
+    .dc-hinweis a { color: var(--akzent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .hinweis svg { width: 15px; height: 15px; margin-top: 3px; color: var(--akzent); }
     .meldetext { color: var(--rot); font-weight: 500; }
     .bald { display: flex; gap: 10px; align-items: flex-start; background: rgba(255, 179, 122, .1); color: #ffd3ad; border-radius: 12px; padding: 12px 14px; margin: 0 0 22px; font-size: .94rem; }
@@ -640,6 +641,7 @@
             <div class="feld">
               <label class="lbl" for="dcname">Discord-Name</label>
               <input class="eingabe" id="dcname" autocomplete="off" maxlength="40" required placeholder="damit wir dich erreichen">
+              <p class="hinweis dc-hinweis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Tritt unbedingt <a href="https://discord.gg/Hz8s6yQRWm" target="_blank" rel="noopener">unserem Discord-Server</a> bei – nur dann können wir dir die Bestätigung schicken.</span></p>
             </div>
           </div>
 
@@ -705,6 +707,7 @@
 
           <div id="ergebnis" class="ergebnis" hidden>
             <span class="lbl" id="status" aria-live="polite"></span>
+            <p class="hinweis dc-hinweis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Noch nicht auf unserem Discord? <a href="https://discord.gg/Hz8s6yQRWm" target="_blank" rel="noopener">Jetzt beitreten</a> – sonst kommt unsere Antwort nicht bei dir an.</span></p>
             <pre id="text"></pre>
             <div class="aktionen">
               <button type="button" class="knopf klein" id="kopieren">Kopieren</button>
@@ -742,6 +745,7 @@
             <div class="feld">
               <label class="lbl" for="m-dc">Discord-Name</label>
               <input class="eingabe" id="m-dc" maxlength="40" autocomplete="off" required placeholder="damit wir dich erreichen">
+              <p class="hinweis dc-hinweis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Tritt unbedingt <a href="https://discord.gg/Hz8s6yQRWm" target="_blank" rel="noopener">unserem Discord-Server</a> bei – nur dann können wir dir die Bestätigung schicken.</span></p>
             </div>
           </div>
 
@@ -793,6 +797,7 @@
 
           <div id="m-ergebnis" class="ergebnis" hidden>
             <span class="lbl" id="m-status" aria-live="polite"></span>
+            <p class="hinweis dc-hinweis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Noch nicht auf unserem Discord? <a href="https://discord.gg/Hz8s6yQRWm" target="_blank" rel="noopener">Jetzt beitreten</a> – sonst kommt unsere Antwort nicht bei dir an.</span></p>
             <pre id="m-text"></pre>
             <div class="aktionen">
               <button type="button" class="knopf klein" id="m-kopieren">Kopieren</button>
