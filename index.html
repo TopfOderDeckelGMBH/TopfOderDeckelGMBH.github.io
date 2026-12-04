@@ -7,6 +7,16 @@
   <meta name="description" content="Bauprojekte, Ressourcen, Redstone-Hilfe und eigene Texturen für Minecraft. Fair bezahlt in Diamanten oder Cent.">
   <meta name="theme-color" content="#0f1115">
   <script>
+    // Discord-Anmeldung (Popup): Token an das Hauptfenster geben und Popup schließen
+    (function () {
+      if (location.hash.indexOf('access_token=') < 0 && location.hash.indexOf('error=') < 0) return;
+      if (window.opener && window.opener !== window) {
+        try { window.opener.postMessage({ dcLogin: location.hash.slice(1) }, location.origin); } catch (x) {}
+        window.close();
+      }
+    })();
+  </script>
+  <script>
     // Gespeichertes Design sofort setzen (bevor die Seite gezeichnet wird, damit nichts flackert)
     try { var d = JSON.parse(localStorage.getItem('design') || '{}'); ['thema', 'ecken', 'schrift'].forEach(function (k) { if (d[k]) document.documentElement.setAttribute('data-' + k, d[k]); }); } catch (x) {}
   </script>
@@ -259,6 +269,14 @@
     .textknopf svg { width: 16px; height: 16px; }
     .preis { display: grid; grid-template-columns: 1fr 150px; gap: 18px; }
     .hinweis { display: flex; gap: 8px; align-items: flex-start; color: var(--mute); font-size: .88rem; margin: 10px 0 0; }
+    .dc-login { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 12px; padding: 12px 14px; border-radius: var(--r-klein, 10px); background: rgba(88, 101, 242, .12); border: 1px solid rgba(88, 101, 242, .35); font-size: .9rem; color: var(--tinte); }
+    .dc-login.ok { background: rgba(67, 181, 129, .12); border-color: rgba(67, 181, 129, .4); }
+    .dc-login .dc-text { flex: 1 1 200px; }
+    .dc-login button, .dc-login a.dc-knopf { font: inherit; font-weight: 600; font-size: .88rem; cursor: pointer; border: 0; border-radius: 8px; padding: 8px 14px; background: #5865F2; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+    .dc-login button:hover, .dc-login a.dc-knopf:hover { filter: brightness(1.1); }
+    .dc-login button.dc-leise { background: transparent; color: var(--mute); padding: 8px 4px; text-decoration: underline; font-weight: 500; }
+    .dc-login svg { width: 18px; height: 18px; fill: currentColor; }
+    .eingabe[readonly] { color: var(--tinte); cursor: default; }
     .dc-hinweis a { color: var(--akzent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
     .hinweis svg { width: 15px; height: 15px; margin-top: 3px; color: var(--akzent); }
     .meldetext { color: var(--rot); font-weight: 500; }
@@ -640,8 +658,8 @@
             </div>
             <div class="feld">
               <label class="lbl" for="dcname">Discord-Name</label>
-              <input class="eingabe" id="dcname" autocomplete="off" maxlength="40" required placeholder="damit wir dich erreichen">
-              <p class="hinweis dc-hinweis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Tritt unbedingt <a href="https://discord.gg/Hz8s6yQRWm" target="_blank" rel="noopener">unserem Discord-Server</a> bei – nur dann können wir dir die Bestätigung schicken.</span></p>
+              <input class="eingabe" id="dcname" autocomplete="off" maxlength="40" required readonly placeholder="wird nach der Anmeldung eingetragen">
+              <div class="dc-login" data-dc-box></div>
             </div>
           </div>
 
@@ -744,8 +762,8 @@
             </div>
             <div class="feld">
               <label class="lbl" for="m-dc">Discord-Name</label>
-              <input class="eingabe" id="m-dc" maxlength="40" autocomplete="off" required placeholder="damit wir dich erreichen">
-              <p class="hinweis dc-hinweis"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Tritt unbedingt <a href="https://discord.gg/Hz8s6yQRWm" target="_blank" rel="noopener">unserem Discord-Server</a> bei – nur dann können wir dir die Bestätigung schicken.</span></p>
+              <input class="eingabe" id="m-dc" maxlength="40" autocomplete="off" required readonly placeholder="wird nach der Anmeldung eingetragen">
+              <div class="dc-login" data-dc-box></div>
             </div>
           </div>
 
@@ -1037,6 +1055,7 @@
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (aktuell.modus === 'hitman' && !HITMAN_FREI) return;
+      if (!window.DC || !DC.bereit($('fehlermeldung'))) return;
       if (!pruefe(form, $('fehlermeldung'))) return;
       var v = function (id) { return $(id).value.trim(); };
       var t = 'Anfrage an die Topf Oder Deckel GmbH\n\nAngebot: ' + aktuell.titel +
@@ -1076,7 +1095,7 @@
         ergebnis.hidden = false;
         ergebnis.classList.remove('einfahren'); void ergebnis.offsetWidth; ergebnis.classList.add('einfahren');
       };
-      var felder = [['👤 Minecraft-Name', '`' + name + '`', true], ['💬 Discord', '`' + v('dcname') + '`', true]];
+      var felder = [['👤 Minecraft-Name', '`' + name + '`', true], ['💬 Discord', '`' + v('dcname') + '`', true], ['🆔 Discord-ID', '`' + DC.id() + '`', true]];
       if (aktuell.modus === 'material') {
         felder.push(['📦 Bestellung', liste, false]);
         if (pruefeDia()) felder.push(['💎 Diamanten-Kurs', KURS_TEXT, true]);
@@ -1137,6 +1156,7 @@
 
     form2.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (!window.DC || !DC.bereit($('m-fehlermeldung'))) return;
       if (!pruefe(form2, $('m-fehlermeldung'))) return;
       var v = function (id) { return $(id).value.trim(); };
       var bew = m.modus === 'bewerbung';
@@ -1150,7 +1170,7 @@
       $('m-text').textContent = t;
       var status = $('m-status'), erg = $('m-ergebnis'), senden = form2.querySelector('button[type=submit]');
       var zeigen = function (text) { status.textContent = text; erg.hidden = false; erg.classList.remove('einfahren'); void erg.offsetWidth; erg.classList.add('einfahren'); };
-      var felder2 = [['👤 Minecraft-Name', '`' + v('m-mcname') + '`', true], ['💬 Discord', '`' + v('m-dc') + '`', true]];
+      var felder2 = [['👤 Minecraft-Name', '`' + v('m-mcname') + '`', true], ['💬 Discord', '`' + v('m-dc') + '`', true], ['🆔 Discord-ID', '`' + DC.id() + '`', true]];
       if (bew) {
         felder2.push(['✅ Praktikum (1 Tag)', 'Absolviert', true], ['⏱️ Zeit pro Woche', v('b-zeit'), true], ['❓ Warum bei uns', v('b-warum'), false], ['🧰 Erfahrung', v('b-erfahrung'), false]);
       } else {
@@ -1520,6 +1540,135 @@
           setzeSkin(b, false);
         }).catch(function () { setzeSkin(v, false); });
       });
+    })();
+  </script>
+  <script>
+    // =====================================================================
+    //  Discord-Anmeldung: Nur wer auf unserem Server ist, kann etwas abschicken.
+    //  Der Discord-Name wird automatisch und richtig eingetragen.
+    // =====================================================================
+    (function () {
+      var CLIENT = '1570186671952101417', SERVER = '1569667069853827082';
+      var EINLADUNG = 'https://discord.gg/Hz8s6yQRWm';
+      var REDIRECT = location.origin + location.pathname;
+      var LOGO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l1.3 2a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8 15.4c-1.2 0-2.2-1.1-2.2-2.4S6.8 10.6 8 10.6s2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>';
+      var zustand = { token: null, user: null, mitglied: false, laedt: false, fehler: '' };
+      var erwarteterState = null;
+
+      try {
+        var gespeichert = JSON.parse(sessionStorage.getItem('dc_login') || 'null');
+        if (gespeichert && gespeichert.bis > Date.now()) zustand.token = gespeichert.token;
+      } catch (x) {}
+
+      function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+
+      function zeichnen() {
+        var name = zustand.user ? zustand.user.username : '';
+        ['dcname', 'm-dc'].forEach(function (id) { var f = document.getElementById(id); if (f) f.value = name; });
+        var html;
+        if (zustand.laedt) {
+          html = '<span class="dc-text">Prüfe dein Discord-Konto …</span>';
+        } else if (!zustand.user) {
+          html = '<span class="dc-text">' + (zustand.fehler ? esc(zustand.fehler) + ' ' : '') +
+                 'Melde dich mit Discord an, damit wir wissen, wer du bist. Du musst auf unserem Server sein.</span>' +
+                 '<button type="button" data-dc-an>' + LOGO + 'Mit Discord anmelden</button>';
+        } else if (!zustand.mitglied) {
+          html = '<span class="dc-text">Angemeldet als <strong>' + esc(name) + '</strong> – du bist aber noch <strong>nicht auf unserem Server</strong>. Tritt bei und drück dann auf „Nochmal prüfen“.</span>' +
+                 '<a class="dc-knopf" href="' + EINLADUNG + '" target="_blank" rel="noopener">' + LOGO + 'Server beitreten</a>' +
+                 '<button type="button" data-dc-pruefen>Nochmal prüfen</button>' +
+                 '<button type="button" class="dc-leise" data-dc-ab>Anderes Konto</button>';
+        } else {
+          html = '<span class="dc-text">✅ Angemeldet als <strong>' + esc(name) + '</strong> – du bist auf unserem Server.</span>' +
+                 '<button type="button" class="dc-leise" data-dc-ab>Abmelden</button>';
+        }
+        document.querySelectorAll('[data-dc-box]').forEach(function (b) {
+          b.innerHTML = html;
+          b.classList.toggle('ok', !!(zustand.user && zustand.mitglied));
+        });
+      }
+
+      function api(pfad) {
+        return fetch('https://discord.com/api/v10' + pfad, { headers: { Authorization: 'Bearer ' + zustand.token } })
+          .then(function (r) { if (r.status === 401) throw new Error('abgelaufen'); if (!r.ok) throw new Error(r.status); return r.json(); });
+      }
+
+      function pruefen() {
+        if (!zustand.token) { zeichnen(); return; }
+        zustand.laedt = true; zeichnen();
+        Promise.all([api('/users/@me'), api('/users/@me/guilds')]).then(function (e) {
+          zustand.user = e[0];
+          zustand.mitglied = e[1].some(function (g) { return g.id === SERVER; });
+          zustand.fehler = '';
+        }).catch(function (err) {
+          zustand.user = null; zustand.mitglied = false; zustand.token = null;
+          try { sessionStorage.removeItem('dc_login'); } catch (x) {}
+          zustand.fehler = err.message === 'abgelaufen' ? 'Deine Anmeldung ist abgelaufen.' : 'Discord hat gerade nicht geantwortet.';
+        }).then(function () { zustand.laedt = false; zeichnen(); });
+      }
+
+      function tokenAusHash(hash) {
+        var p = {};
+        hash.split('&').forEach(function (t) { var i = t.indexOf('='); if (i > 0) p[decodeURIComponent(t.slice(0, i))] = decodeURIComponent(t.slice(i + 1)); });
+        if (p.error) { zustand.fehler = 'Anmeldung abgebrochen.'; zeichnen(); return; }
+        var erwartet = erwarteterState;
+        try { erwartet = erwartet || sessionStorage.getItem('dc_state'); sessionStorage.removeItem('dc_state'); } catch (x) {}
+        if (!p.access_token || !erwartet || p.state !== erwartet) { zustand.fehler = 'Anmeldung fehlgeschlagen, bitte nochmal.'; zeichnen(); return; }
+        zustand.token = p.access_token;
+        try { sessionStorage.setItem('dc_login', JSON.stringify({ token: p.access_token, bis: Date.now() + (Number(p.expires_in) || 3600) * 1000 })); } catch (x) {}
+        pruefen();
+      }
+
+      function anmelden() {
+        var bytes = new Uint8Array(16); crypto.getRandomValues(bytes);
+        erwarteterState = Array.prototype.map.call(bytes, function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+        try { sessionStorage.setItem('dc_state', erwarteterState); } catch (x) {}
+        var url = 'https://discord.com/oauth2/authorize?client_id=' + CLIENT + '&response_type=token&prompt=none' +
+                  '&scope=' + encodeURIComponent('identify guilds') + '&redirect_uri=' + encodeURIComponent(REDIRECT) +
+                  '&state=' + erwarteterState;
+        var w = 500, h = 750;
+        var popup = window.open(url, 'discord_login', 'width=' + w + ',height=' + h + ',left=' + Math.max(0, (screen.width - w) / 2) + ',top=' + Math.max(0, (screen.height - h) / 2));
+        if (!popup) location.href = url; // Popup blockiert -> ganze Seite weiterleiten
+      }
+
+      function abmelden() {
+        zustand = { token: null, user: null, mitglied: false, laedt: false, fehler: '' };
+        try { sessionStorage.removeItem('dc_login'); } catch (x) {}
+        zeichnen();
+      }
+
+      window.addEventListener('message', function (e) {
+        if (e.origin !== location.origin || !e.data || typeof e.data.dcLogin !== 'string') return;
+        tokenAusHash(e.data.dcLogin);
+      });
+      document.addEventListener('click', function (e) {
+        var z = e.target.closest && e.target.closest('[data-dc-an],[data-dc-pruefen],[data-dc-ab]');
+        if (!z) return;
+        if (z.hasAttribute('data-dc-an')) anmelden();
+        else if (z.hasAttribute('data-dc-pruefen')) pruefen();
+        else abmelden();
+      });
+      // Ganze-Seite-Weiterleitung (ohne Popup) zurück auf die Seite
+      var rueckkehr = !window.opener && (location.hash.indexOf('access_token=') >= 0 || location.hash.indexOf('error=') >= 0);
+      if (rueckkehr) {
+        var h = location.hash.slice(1);
+        history.replaceState(null, '', location.pathname + location.search);
+        tokenAusHash(h);
+      } else {
+        pruefen();
+      }
+      zeichnen();
+
+      window.DC = {
+        id: function () { return zustand.user ? zustand.user.id : ''; },
+        bereit: function (meldung) {
+          if (zustand.user && zustand.mitglied) return true;
+          meldung.textContent = !zustand.user
+            ? 'Bitte melde dich zuerst mit Discord an (Knopf beim Feld „Discord-Name“).'
+            : 'Du musst zuerst unserem Discord-Server beitreten und dann auf „Nochmal prüfen“ drücken.';
+          meldung.hidden = false;
+          return false;
+        }
+      };
     })();
   </script>
 </body>
