@@ -213,12 +213,10 @@
     .dreh button { width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--nacht-rand); background: #1f1c19; color: var(--creme); font-size: 1rem; cursor: pointer; transition: background .2s; }
     .dreh button:hover { background: var(--orange); color: var(--tinte); }
 
-    /* Schlüsselwahl */
-    .schluessel { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; }
-    .schl-knopf { flex: 1 1 160px; display: flex; flex-direction: column; align-items: center; gap: 8px; font: inherit; color: var(--tinte); background: var(--gelb); border: 0; border-radius: 18px; padding: 18px 14px; cursor: pointer; transition: transform .3s var(--ease), box-shadow .3s; }
-    .schl-knopf:hover { transform: translateY(-4px) rotate(-1deg); box-shadow: 0 16px 30px -12px rgba(255, 200, 61, .7); }
-    .schl-knopf svg { width: 54px; height: 30px; }
-    .schl-knopf span { font-family: var(--display); text-transform: uppercase; font-size: 1.3rem; line-height: 1; }
+    /* Morsefunk */
+    .funklampe { width: 96px; height: 96px; margin: 6px auto 4px; border-radius: 50%; background: #3a1310; border: 6px solid #2c2926; transition: background .05s, box-shadow .05s; }
+    .funklampe.an { background: #ff3b30; box-shadow: 0 0 40px 10px rgba(255, 59, 48, .7); }
+    .dreh .morseknopf { width: auto; height: auto; border-radius: 999px; padding: 10px 18px; font-family: inherit; font-size: .9rem; }
     .karte { display: inline-block; font-family: var(--mono); font-size: 1.1rem; letter-spacing: .06em; color: var(--tinte); background: var(--gelb); border-radius: 10px; padding: 8px 16px; margin: 8px 0; user-select: all; }
 
     /* ---------- Tresor (Freikaufen) ---------- */
@@ -299,7 +297,7 @@
     ::selection { background: var(--akzent); color: var(--akzent-ink); }
     :focus-visible { outline: 2px solid var(--akzent); }
     .korn { display: none; }
-    .display, .regel h3, .titel-ebene .zeile > span, .ptext b, .stempel, .stempel-kino, .gesperrt strong, .preis .wert, .oder-kreis, .schl-knopf span, .kacheln span, .marke {
+    .display, .regel h3, .titel-ebene .zeile > span, .ptext b, .stempel, .stempel-kino, .gesperrt strong, .preis .wert, .oder-kreis, .kacheln span, .marke {
       text-transform: none; font-weight: 700; letter-spacing: var(--titel-abstand);
     }
     .riesig { font-size: clamp(3.2rem, 8vw, 7.5rem); line-height: .95; }
@@ -353,8 +351,6 @@
     .kacheln.klar span { background: var(--akzent); color: var(--akzent-ink); }
     .dreh button { background: var(--bg3); border-color: var(--line); color: var(--ink); border-radius: var(--r-knopf); }
     .dreh button:hover { background: var(--akzent); color: var(--akzent-ink); }
-    .schl-knopf { background: var(--akzent); color: var(--akzent-ink); border-radius: var(--r); }
-    .schl-knopf svg path, .schl-knopf svg circle { stroke: currentColor; }
     .karte { background: var(--akzent); color: var(--akzent-ink); border-radius: var(--r-klein); }
 
     /* Tresor */
@@ -408,13 +404,13 @@
         <div>
           <p class="marker">Streng geheim · Nur für Eingeweihte</p>
           <h1 class="riesig display"><span>OderDeckels</span><span class="orange">Tresor.</span></h1>
-          <p class="lead">Drei Schlösser, drei Rätsel. Wer alle knackt, bekommt einen persönlichen goldenen Schlüssel und kann sich vor Hitmans freikaufen.</p>
+          <p class="lead">Drei Schlösser, drei Rätsel. Die sind nicht leicht. Wer alle knackt, bekommt einen persönlichen goldenen Schlüssel und kann sich vor Hitmans freikaufen.</p>
           <noscript><p class="lead">Für die Rätsel braucht diese Seite JavaScript.</p></noscript>
 
           <div class="regeln">
-            <div class="regel"><span class="nr">Schloss 01</span><h3>Minecraft</h3><p>Ein Rätsel für echte Spieler.</p></div>
-            <div class="regel"><span class="nr">Schloss 02</span><h3>Spurensuche</h3><p>Die Antwort versteckt sich auf unserer Seite.</p></div>
-            <div class="regel"><span class="nr">Schloss 03</span><h3>Geheimschrift</h3><p>Knack OderDeckels Code.</p></div>
+            <div class="regel"><span class="nr">Schloss 01</span><h3>Kopfrechnen</h3><p>Minecraft-Wissen und ein bisschen Mathe.</p></div>
+            <div class="regel"><span class="nr">Schloss 02</span><h3>Spiegelschrift</h3><p>Ein Wort, ein verdrehtes Alphabet.</p></div>
+            <div class="regel"><span class="nr">Schloss 03</span><h3>Morsefunk</h3><p>Lies, was das Warnlicht blinkt.</p></div>
           </div>
 
           <div id="gesperrt" class="gesperrt" role="alert" hidden>
@@ -673,11 +669,6 @@
           <p id="tipptext" class="tipptext" hidden></p>
         </form>
 
-        <div id="schluessel" class="schluessel" hidden>
-          <button type="button" class="schl-knopf" data-k="0"><svg viewBox="0 0 54 30" aria-hidden="true"><circle cx="12" cy="15" r="8.5" fill="none" stroke="#121212" stroke-width="5"/><path d="M20 15h30M42 15v8M49 15v6" stroke="#121212" stroke-width="5"/></svg><span>Schlüssel 1</span></button>
-          <button type="button" class="schl-knopf" data-k="1"><svg viewBox="0 0 54 30" aria-hidden="true"><circle cx="12" cy="15" r="8.5" fill="none" stroke="#121212" stroke-width="5"/><path d="M20 15h30M42 15v8M49 15v6" stroke="#121212" stroke-width="5"/></svg><span>Schlüssel 2</span></button>
-          <button type="button" class="schl-knopf" data-k="2"><svg viewBox="0 0 54 30" aria-hidden="true"><circle cx="12" cy="15" r="8.5" fill="none" stroke="#121212" stroke-width="5"/><path d="M20 15h30M42 15v8M49 15v6" stroke="#121212" stroke-width="5"/></svg><span>Schlüssel 3</span></button>
-        </div>
 
         <button type="button" class="knopf orange weiter" id="weiter" hidden>Weiter</button>
       </div>
@@ -724,11 +715,11 @@
     //  Das hält neugierige Besucher fern, ist aber KEIN echter Schutz.
     // =====================================================================
     var SALT = 'tod-freikauf-2026:';
-    var RAETSEL_HASHES = [["765d8a42e11745e165fdd8c3dd92b43c304199a795cd3f37950f93b1f025d96f","c8d3df3448099cf6a86fbb839d4a9e6af0359bc485840fed2085309e20384db5","976442db6801339f86ad95a123966cbe89f73a5eb111027867fac09cefe938e8","c30029863a21e4cda11c9ce1f64e9f31f6e6042da0aaae5ae12771798f028568"],["ff4e170fef419a45be14f2e75d17cbc534ead5c1101983ce04174ee652a9689c","05ad3ad1c8f9e41b68427472a4c2a8dc900d9dfa6e7cf871569948fc5653b959","f4d956a744daf3efb12aea0efeab97e983737475e93c9eb4e00aaf690af1f154","d73617d20282f6ff9e8c2687cc012ba7f23e1a329f53216eabb25cc0e5c128a2"],["7b4c1375b80263fee76666b1840650e9fb9f0578d57e7c5b419a4cff04717ce9","86fa48640d81d2e7ad75ffb977761f1fb668795e1b995bd4512beb7deaec0356","b9e25d549a667c35a325bb11337d718c306f3a85021278beac5fa42b604b79e8"]];
+    var RAETSEL_HASHES = [["3730144c4c2291f1b00a39a6203211a17630d20b18d031d5919f5b0f561ef2e4"],["8867b5ece7e7e98c61e2f5b46f14741cbb659800bea2a2dc52bd02f5e86441b2"],["97b75f8d0fc8b3c3c3b587a51f49b01bd1ae37663ec3b04f55aff7f590adbdd3"]];
     var KARTEN_HASHES = ["969b792ce79452eda28a37829b384cc7a23435b549e64ea17f9d4c79a33d3942", "f30ccd17050dd75c0ccdeb8c35378c5efd2b321e3877e22a94edd61bd2d20cd6", "b892242f5ddd679c8f1ec8e10da100bf283b401c13325ee075f3d61fab976bc2"];
-    var WRAPS = [["5a175601490342","56445d01125541","52425307120047","50445757465611"],["5201","5355","5701","5254"],["161451120a40","444a06125c16","44130412564a"]];
+    var WRAPS = [["51455407420445"],["5507"],["451457425a40"]];
     var CIPHER = ["7c741f2c637a521f3b6e0663","7a221c6338626715730b007f","772549677f05631530237977"];
-    var ADMIN_HASH = "01cdf0f68ac15b36ec1d472e36927a98552b12d7e6d0591e45d5918c60583b49";
+    var ADMIN_HASHES = ["01cdf0f68ac15b36ec1d472e36927a98552b12d7e6d0591e45d5918c60583b49", "622265e5d6a0eca94828bacd38dc6dc47dfcec20566c4d1404fc51786f3ecc5e"];   // zwei gültige Admin-Codes
     var CIPHER_ADMIN = ["292218783627571562630664", "2d7c49653f3f6b1f74005f79", "2c774e627850361b6c7e7c77"];
     var KARTE_NR = 0;
 
@@ -773,23 +764,23 @@
     function kartenNr(s) { return KARTEN_HASHES.indexOf(sha256(SALT + 'karte:' + normKarte(s))) + 1; }   // 0 = unbekannt
     function entpacke(hex, strom) { var o = ''; for (var i = 0; i < hex.length / 2; i++) o += String.fromCharCode(parseInt(hex.substr(i * 2, 2), 16) ^ strom.charCodeAt(i)); return o; }
 
-    var INTRO = 'Halt! Das hier ist mein Tresor.\n\nDrei Schlösser, drei Rätsel. Knackst du alle, darfst du dir einen goldenen Schlüssel nehmen. Aber Vorsicht: Nach drei Fehlern geht der Alarm los und die Tür bleibt einen ganzen Tag zu.';
-    var BELOHNUNG = 'Alle drei Schlösser sind offen! Im Tresor liegen drei goldene Schlüssel. Jeder ist eine persönliche Freikauf-Karte. Nimm dir einen. Aber nur einen!';
+    var INTRO = 'Halt! Das hier ist mein Tresor.\n\nDrei Schlösser, drei Rätsel, und diesmal musst du richtig nachdenken. Knackst du alle, bekommst du einen goldenen Schlüssel. Aber Vorsicht: Nach drei Fehlern geht der Alarm los und die Tür bleibt einen ganzen Tag zu. Rate also nicht einfach!';
     var RAETSEL = [
-      { art: 'Minecraft-Rätsel',
-        text: 'Ich bin grün, habe keine Arme und schleiche mich lautlos an. Kurz bevor ich komme, hörst du nur ein leises Zischen. Danach fehlt ein Stück von deinem Haus. Wer bin ich?',
-        tipp: 'Ein Mob, der explodiert. Vor Katzen hat er Angst.',
-        ok: 'Richtig! Zisch … BUMM. Schloss 1 springt auf.', blase: 'Nicht schlecht …' },
-      { art: 'Spurensuche',
-        text: 'Die Antwort steht nicht hier, sondern auf unserer Startseite. Dort steht unser fester Kurs. Wie viele Diamanten sind bei uns genau 1 Cent wert?',
-        tipp: 'Scroll auf der Startseite unter die Angebote. Dort steht eine riesige Zahl.',
-        ok: 'Genau! Gut aufgepasst. Schloss 2 springt auf.', blase: 'Hmpf. Stimmt.' },
-      { art: 'Geheimschrift',
-        text: 'Ich habe das letzte Passwort verschlüsselt: Jeder Buchstabe wurde im Alphabet um ein paar Stellen verschoben. Dreh am Entschlüssler, bis ein echtes Wort erscheint, und tipp es ein.',
-        tipp: 'Es sind genau 3 Stellen. Und das Wort beschreibt, wovor du gerade stehst.',
+      { art: 'Kopfrechnen',
+        text: 'Für meinen Tresor habe ich eine Doppeltruhe bis oben hin mit Diamantblöcken gefüllt. In jedem Fach liegt ein voller Stapel. Wie viele einzelne Diamanten liegen insgesamt in der Truhe?\n\nNur die Zahl eintippen.',
+        tipp: 'Zähl die Fächer einer Doppeltruhe. Wie viele Blöcke passen auf einen Stapel? Und wie viele Diamanten braucht man für einen Block?',
+        ok: 'Richtig gerechnet! Schloss 1 springt auf.', blase: 'Kluger Kopf …' },
+      { art: 'Spiegelschrift',
+        text: 'Dieses Wort habe ich durch meinen Zauberspiegel geschickt. Gespiegelt wurde aber nicht das Wort, sondern das ganze Alphabet. Was steht hier wirklich? Es ist etwas aus Minecraft.',
+        tipp: 'Schreib das Alphabet zweimal untereinander: einmal von A bis Z und einmal von Z bis A. Aus A wird Z, aus B wird Y …',
+        ok: 'Genau! Der Spiegel lügt nicht. Schloss 2 springt auf.', blase: 'Hmpf. Stimmt.' },
+      { art: 'Morsefunk',
+        text: 'Das letzte Passwort funke ich dir mit meinem Warnlicht. Kurzes Blinken, langes Blinken … Schreib genau mit, was du siehst, und übersetze es. Drück auf Abspielen, so oft du willst.',
+        tipp: 'Das ist Morsecode: kurz = Punkt, lang = Strich. Nach jedem Buchstaben kommt eine längere Pause. Such im Internet nach dem Morse-Alphabet. Die Lösung ist ein Block aus Minecraft.',
         ok: 'Geknackt! Das letzte Schloss springt auf …', blase: 'Nein! Mein Tresor!' }
     ];
-    var GEHEIM = 'WUHVRU';
+    var SPIEGEL = 'IVWHGLMV';
+    var MORSE = '--- -... ... .. -.. .. .- -.';
 
     var ruhig = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var stufe = -1;        // -1 Start, 0 Einleitung, 1-3 Rätsel, 4 Schlüsselwahl, 5 Karte gewählt
@@ -856,30 +847,42 @@
     }
 
     // ---------- Werkzeuge für Rätsel 2 und 3 ----------
+    function kacheln(el, txt) { el.innerHTML = ''; Array.prototype.forEach.call(txt, function (c) { var s = document.createElement('span'); s.textContent = c; el.appendChild(s); }); }
+    var morseLauf = null;
+    function morseStopp() { if (morseLauf) { morseLauf.forEach(clearTimeout); morseLauf = null; } var l = document.querySelector('.warnlicht'); if (l) l.removeAttribute('style'); }
     function werkzeug(n) {
       var w = $('werkzeug');
+      morseStopp();
       w.innerHTML = '';
       if (n === 2) {
-        var a = document.createElement('a');
-        a.className = 'textknopf'; a.href = 'index.html'; a.target = '_blank'; a.rel = 'noopener';
-        a.textContent = 'Startseite in neuem Tab öffnen ↗';
-        w.appendChild(a);
+        w.innerHTML = '<div class="decoder"><div class="kacheln" id="spiegel"></div></div>';
+        kacheln($('spiegel'), SPIEGEL);
       } else if (n === 3) {
-        var verschiebung = 0;
-        w.innerHTML = '<div class="decoder"><div class="kacheln" id="dcode"></div>' +
-          '<div class="dreh"><button type="button" id="dminus" aria-label="Eine Stelle zurück">◀</button><span id="dshift">Verschiebung 0</span><button type="button" id="dplus" aria-label="Eine Stelle weiter">▶</button></div>' +
-          '<div class="kacheln klar" id="dklar" aria-live="polite"></div></div>';
-        var kacheln = function (el, txt) { el.innerHTML = ''; Array.prototype.forEach.call(txt, function (c) { var s = document.createElement('span'); s.textContent = c; el.appendChild(s); }); };
-        kacheln($('dcode'), GEHEIM);
-        var zeigen = function () {
-          var klar = GEHEIM.replace(/[A-Z]/g, function (c) { return String.fromCharCode((c.charCodeAt(0) - 65 - verschiebung + 26 * 3) % 26 + 65); });
-          $('dshift').textContent = 'Verschiebung ' + verschiebung;
-          var el = $('dklar'); kacheln(el, klar);
-          el.classList.remove('neu'); void el.offsetWidth; el.classList.add('neu');
+        w.innerHTML = '<div class="decoder morse"><div class="funklampe" id="funklampe" aria-hidden="true"></div>' +
+          '<div class="dreh"><button type="button" class="morseknopf" id="mplay">▶ Abspielen</button><button type="button" class="morseknopf" id="mton" aria-pressed="true">🔊 Ton an</button></div></div>';
+        var ton = true, ctx = null;
+        $('mton').onclick = function () { ton = !ton; this.textContent = ton ? '🔊 Ton an' : '🔇 Ton aus'; this.setAttribute('aria-pressed', ton); };
+        $('mplay').onclick = function () {
+          morseStopp();
+          var lampe = $('funklampe'), wl = document.querySelector('.warnlicht'), kurz = 230, t = 600;
+          if (ton && !ctx) { try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (x) {} }
+          morseLauf = [];
+          var an = function (dauer) {
+            lampe.classList.add('an'); if (wl) wl.style.fill = '#ff3b30';
+            if (ton && ctx) { var o = ctx.createOscillator(), g = ctx.createGain(); o.frequency.value = 660; g.gain.value = .12; o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dauer / 1000); }
+          };
+          var aus = function () { lampe.classList.remove('an'); if (wl) wl.style.fill = ''; };
+          MORSE.split('').forEach(function (z) {
+            if (z === ' ') { t += kurz * 3; return; }           // Pause zwischen Buchstaben
+            var d = z === '.' ? kurz : kurz * 3;
+            (function (start, dauer) {
+              morseLauf.push(setTimeout(function () { an(dauer); }, start));
+              morseLauf.push(setTimeout(aus, start + dauer));
+            })(t, d);
+            t += d + kurz;
+          });
+          morseLauf.push(setTimeout(morseStopp, t));
         };
-        $('dminus').onclick = function () { verschiebung = (verschiebung + 25) % 26; zeigen(); };
-        $('dplus').onclick = function () { verschiebung = (verschiebung + 1) % 26; zeigen(); };
-        zeigen();
       }
     }
 
@@ -899,7 +902,7 @@
       // Startseite
       $('gesperrt').hidden = false; $('sperrtext').textContent = ' ' + txt; $('filmstart').disabled = true;
       // Film
-      $('rform').hidden = true; $('weiter').hidden = true; $('schluessel').hidden = true; $('werkzeug').innerHTML = '';
+      $('rform').hidden = true; $('weiter').hidden = true; morseStopp(); $('werkzeug').innerHTML = '';
       $('stage').classList.add('gesperrt');
       $('schlossnr').textContent = 'Alarm · Tresor gesperrt';
       $('versuche').textContent = '0 Versuche übrig';
@@ -910,8 +913,8 @@
     function geheZu(n) {
       if (bannRest()) { sperre(); return; }
       stufe = n;
-      $('rform').hidden = true; $('weiter').hidden = true; $('schluessel').hidden = true;
-      $('werkzeug').innerHTML = '';
+      $('rform').hidden = true; $('weiter').hidden = true;
+      morseStopp(); $('werkzeug').innerHTML = '';
       kopf();
       if (n === 0) {
         blase('Halt! Wer da?');
@@ -922,8 +925,7 @@
       } else {
         $('stage').classList.add('offen');
         effekt('blitzt', 700);
-        blase('Na gut … nimm dir einen.', 0);
-        tippen('Tresor offen', BELOHNUNG, function () { $('schluessel').hidden = false; });
+        nimmSchluessel(Math.floor(Math.random() * 3));
       }
     }
 
@@ -977,35 +979,33 @@
       // richtige Antwort: den echten Lösungsbegriff entpacken (dient später als Schlüssel für die Karten)
       canon[stufe - 1] = entpacke(WRAPS[stufe - 1][j], sha256(SALT + 'w:' + w));
       loesungen = stufe; lampen();
-      $('rform').hidden = true; $('werkzeug').innerHTML = '';
+      $('rform').hidden = true; morseStopp(); $('werkzeug').innerHTML = '';
       effekt('blitzt', 700);
       var r = RAETSEL[stufe - 1], weiter = stufe + 1;
       blase(r.blase, 2200);
       tippen('Schloss ' + stufe + ' offen', r.ok, function () { setTimeout(function () { geheZu(weiter); }, 1100); });
     });
 
-    Array.prototype.forEach.call($('schluessel').querySelectorAll('button'), function (btn) {
-      btn.addEventListener('click', function () {
-        var j = parseInt(btn.getAttribute('data-k'), 10);
-        var code = entschluessle(j);
-        var nr = kartenNr(code);
-        if (!nr) return;
-        KARTE_NR = nr;
-        schreib('freikauf_karte', normKarte(code));
-        $('schluessel').hidden = true;
-        stufe = 5;
-        var schl = document.querySelectorAll('.schaetze .schl');
-        $('stage').classList.add('gewaehlt'); schl[j].classList.add('genommen');
-        blase('Gute Wahl.', 2500);
-        var p = $('ptext');
-        p.innerHTML = '';
-        var b = document.createElement('b'); b.textContent = 'Schlüssel ' + nr; p.appendChild(b);
-        p.appendChild(document.createTextNode('Das ist deine persönliche Freikauf-Karte:\n'));
-        var k = document.createElement('span'); k.className = 'karte'; k.textContent = code; p.appendChild(k);
-        p.appendChild(document.createTextNode('\nSie ist auf diesem Gerät gespeichert. Schreib sie dir trotzdem auf!'));
-        $('weiter').textContent = 'Tresor betreten →'; $('weiter').hidden = false;
-      });
-    });
+    // Alle Schlösser offen: Der Besucher bekommt automatisch einen der drei goldenen Schlüssel.
+    function nimmSchluessel(j) {
+      var code = entschluessle(j);
+      var nr = kartenNr(code);
+      if (!nr) return;
+      KARTE_NR = nr;
+      schreib('freikauf_karte', normKarte(code));
+      stufe = 5;
+      var schl = document.querySelectorAll('.schaetze .schl');
+      $('stage').classList.add('gewaehlt'); schl[j].classList.add('genommen');
+      blase('Na gut … der gehört dir.', 2500);
+      var p = $('ptext');
+      clearInterval(timer); timer = null; p.classList.remove('tippt');
+      p.innerHTML = '';
+      var b = document.createElement('b'); b.textContent = 'Tresor offen'; p.appendChild(b);
+      p.appendChild(document.createTextNode('Alle drei Schlösser sind offen! Hier ist dein goldener Schlüssel, deine persönliche Freikauf-Karte:\n'));
+      var k = document.createElement('span'); k.className = 'karte'; k.textContent = code; p.appendChild(k);
+      p.appendChild(document.createTextNode('\nSie ist auf diesem Gerät gespeichert. Schreib sie dir trotzdem auf!'));
+      $('weiter').textContent = 'Tresor betreten →'; $('weiter').hidden = false;
+    }
 
     $('abmelden').addEventListener('click', function (e) {
       e.preventDefault();
@@ -1066,7 +1066,7 @@
     //  Admin-Konsole (Code steht nur als Prüfsumme in der Datei)
     // =====================================================================
     var adminKey = '', adminReload = false;
-    function istAdmin(w) { return sha256(SALT + 'admin:' + normWort(w)) === ADMIN_HASH; }
+    function istAdmin(w) { return ADMIN_HASHES.indexOf(sha256(SALT + 'admin:' + normWort(w))) >= 0; }
     function alog(s) { var l = $('adminlog'); l.textContent += s + '\n'; l.scrollTop = l.scrollHeight; }
     function adminKarte(j) { return entpacke(CIPHER_ADMIN[j], sha256(SALT + 'a:' + adminKey + ':' + j)); }
     function oeffneAdmin() {

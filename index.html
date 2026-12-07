@@ -298,6 +298,13 @@
     .ergebnis pre { background: var(--bg); }
     .bald { background: color-mix(in srgb, var(--akzent) 12%, transparent); color: var(--ink); }
 
+    /* Geheimer Kopf: guckt ab und zu seitlich in die Seite rein und duckt sich weg, wenn man ihn anfassen will */
+    .spion { position: fixed; top: 50%; right: 0; z-index: 60; width: 64px; height: 64px; padding: 0; border: 0; background: none; cursor: pointer; transform: translateX(115%) rotate(-14deg); transition: transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+    .spion img { display: block; width: 100%; height: 100%; image-rendering: pixelated; filter: drop-shadow(0 8px 12px rgba(0,0,0,.4)); }
+    .spion.guckt { transform: translateX(48%) rotate(-14deg); }
+    .spion.links { right: auto; left: 0; transform: translateX(-115%) rotate(14deg); }
+    .spion.links.guckt { transform: translateX(-48%) rotate(14deg); }
+
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
@@ -571,7 +578,7 @@
 
     <section class="abschnitt" id="skin" aria-label="Skin-Werkstatt">
       <div class="huelle">
-        <div class="kopfzeile-a auf"><div><span class="klein">Skin-Werkstatt</span><h2>Dein Skin mit Helm &amp; Weste</h2></div><p>Lade deinen Minecraft-Skin hoch. Wir setzen dir einen Bauhelm und eine Warnweste auf die äußere Schicht. Dein Skin darunter bleibt, wie er ist.</p></div>
+        <div class="kopfzeile-a auf"><div><span class="klein">Skin-Werkstatt</span><h2>Dein Skin mit Helm &amp; Weste</h2></div><p>Lade deinen Minecraft-Skin hoch. Wir setzen dir einen Bauhelm, eine Warnweste oder beides auf die äußere Schicht. Dein Skin darunter bleibt, wie er ist.</p></div>
         <div class="zwei-spalten skin-ablage" id="skin-ablage">
           <div class="kurskarte modkarte auf">
             <span class="klein">Kostenlos · Läuft nur in deinem Browser</span>
@@ -590,6 +597,11 @@
             <div class="skin-ansichten">
               <figure><canvas id="skin-vorne" width="160" height="320" aria-label="Vorschau von vorne"></canvas><figcaption class="klein">Vorne</figcaption></figure>
               <figure><canvas id="skin-hinten" width="160" height="320" aria-label="Vorschau von hinten"></canvas><figcaption class="klein">Hinten</figcaption></figure>
+            </div>
+            <div class="skin-schalter" role="group" aria-label="Was soll drauf?" id="skin-teile">
+              <button type="button" data-teile="helm" aria-pressed="false">Nur Helm</button>
+              <button type="button" data-teile="weste" aria-pressed="false">Nur Weste</button>
+              <button type="button" data-teile="beides" aria-pressed="true">Beides</button>
             </div>
             <div class="skin-schalter" role="group" aria-label="Vorschau">
               <button type="button" id="skin-mit" aria-pressed="true">Mit Helm &amp; Weste</button>
@@ -618,6 +630,8 @@
       </footer>
     </div>
   </main>
+
+  <button type="button" class="spion" id="spion" aria-label="Geheimer Kopf" tabindex="-1"><img src="geheimkopf.png" alt="" width="8" height="8"></button>
 
   <!-- ================= Schublade: Anfrage ================= -->
   <div class="schleier" id="schleier"></div>
@@ -1425,6 +1439,9 @@
       var meldung = document.getElementById('skin-meldung'), ablage = document.getElementById('skin-ablage');
       var knopfMit = document.getElementById('skin-mit'), knopfOhne = document.getElementById('skin-ohne');
       var vorlage = null, original = null, ergebnis = null, mitHelm = true, url = null;
+      var teile = 'beides', echterName = null;   // was drauf soll: 'helm', 'weste' oder 'beides'
+      var TEILE = { helm: { bereiche: [0], text: 'einen Helm', mit: 'Mit Helm' }, weste: { bereiche: [1], text: 'eine Weste', mit: 'Mit Weste' }, beides: { bereiche: [0, 1], text: 'Helm und Weste', mit: 'Mit Helm & Weste' } };
+      var teileKnoepfe = Array.prototype.slice.call(document.querySelectorAll('#skin-teile button'));
 
       function leinwand(b, h) { var c = document.createElement('canvas'); c.width = b; c.height = h; return c; }
       function bildLaden(src) {
@@ -1449,7 +1466,7 @@
         var c = leinwand(64, 64), x = c.getContext('2d');
         x.drawImage(skin, 0, 0);
         var ziel = x.getImageData(0, 0, 64, 64), v = vorlage.getContext('2d').getImageData(0, 0, 64, 64).data;
-        BEREICHE.forEach(function (b) {
+        TEILE[teile].bereiche.map(function (n) { return BEREICHE[n]; }).forEach(function (b) {
           for (var y = b[1]; y < b[1] + b[3]; y++) for (var px = b[0]; px < b[0] + b[2]; px++) {
             var i = (y * 64 + px) * 4;
             if (v[i + 3] === 0 || (v[i] === 237 && v[i + 1] === 4 && v[i + 2] === 237)) continue;
@@ -1485,21 +1502,29 @@
       function aktualisiere() {
         if (!original) return;
         ansicht(mitHelm ? ergebnis : original);
+        knopfMit.textContent = TEILE[teile].mit;
+        teileKnoepfe.forEach(function (k) { k.setAttribute('aria-pressed', k.dataset.teile === teile); });
         knopfMit.setAttribute('aria-pressed', mitHelm); knopfOhne.setAttribute('aria-pressed', !mitHelm);
       }
 
       function setzeSkin(bild, echt, name) {
         original = auf64(bild);
+        echterName = echt ? (name || 'skin') : null;
+        mitHelm = true; neuBauen();
+      }
+
+      function neuBauen() {
+        if (!original) return;
         ergebnis = umbauen(original);
-        mitHelm = true; aktualisiere();
-        if (!echt) return;
-        var basis = (name || 'skin').replace(/\.png$/i, '').replace(/[^\w-]+/g, '_').slice(0, 40) || 'skin';
+        aktualisiere();
+        if (!echterName) return;
+        var basis = echterName.replace(/\.png$/i, '').replace(/[^\w-]+/g, '_').slice(0, 40) || 'skin';
         ergebnis.toBlob(function (blob) {
           if (url) URL.revokeObjectURL(url);
           url = URL.createObjectURL(blob);
           runter.href = url; runter.download = basis + '-baustelle.png'; runter.setAttribute('aria-disabled', 'false');
         }, 'image/png');
-        meldung.textContent = 'Fertig! Dein Skin hat jetzt Helm und Weste.';
+        meldung.textContent = 'Fertig! Dein Skin hat jetzt ' + TEILE[teile].text + '.';
       }
 
       function dateiNehmen(f) {
@@ -1521,6 +1546,7 @@
       ablage.addEventListener('drop', function (e) { dateiNehmen(e.dataTransfer.files[0]); });
       knopfMit.addEventListener('click', function () { mitHelm = true; aktualisiere(); });
       knopfOhne.addEventListener('click', function () { mitHelm = false; aktualisiere(); });
+      teileKnoepfe.forEach(function (k) { k.addEventListener('click', function () { teile = k.dataset.teile; mitHelm = true; neuBauen(); }); });
 
       // Vorlage laden; als Beispiel OderDeckels Skin zeigen (wenn der nicht lesbar ist: die Vorlage selbst)
       bildLaden(VORLAGE).then(function (v) {
@@ -1528,7 +1554,13 @@
         return bildLaden('skin.png').then(function (b) {
           auf64(b).getContext('2d').getImageData(0, 0, 1, 1);
           setzeSkin(b, false);
-        }).catch(function () { setzeSkin(v, false); });
+        }).catch(function () {
+          // Ersatz-Beispiel: die Vorlage ohne Helm und Weste, sonst wären die immer zu sehen
+          var leer = leinwand(64, 64), lx = leer.getContext('2d');
+          lx.drawImage(v, 0, 0);
+          BEREICHE.forEach(function (b) { lx.clearRect(b[0], b[1], b[2], b[3]); });
+          setzeSkin(leer, false);
+        });
       });
     })();
   </script>
@@ -1612,6 +1644,27 @@
           return false;
         }
       };
+    })();
+  </script>
+  <script>
+    // Geheimer Kopf: guckt ab und zu von links oder rechts in die Seite rein.
+    // Will man ihn anfassen, duckt er sich sofort weg.
+    (function () {
+      var k = document.getElementById('spion'), zeit = null;
+      function zufall(a, b) { return a + Math.random() * (b - a); }
+      function weg() { k.classList.remove('guckt'); clearTimeout(zeit); zeit = setTimeout(rein, zufall(20000, 50000)); }
+      function rein() {
+        if (document.hidden) { zeit = setTimeout(rein, 5000); return; }
+        k.style.transition = 'none';                        // unsichtbar die Seite und Höhe wechseln
+        k.classList.toggle('links', Math.random() < .5);
+        k.style.top = zufall(20, 75) + '%';
+        void k.offsetWidth; k.style.transition = '';
+        k.classList.add('guckt');
+        clearTimeout(zeit); zeit = setTimeout(weg, zufall(2500, 4500));
+      }
+      k.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') weg(); });
+      k.addEventListener('click', weg);
+      zeit = setTimeout(rein, zufall(8000, 20000));
     })();
   </script>
 </body>
